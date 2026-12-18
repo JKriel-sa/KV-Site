@@ -28,3 +28,13 @@
     # it default-src blocks the drawer's iframe and previews show a grey,
     # broken box at the bottom of every page. It allows nothing else.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-src 'self' https://app.netlify.com; frame-ancestors 'self'; object-src 'none'"
+
+# ── Temporary: send the home page to /adventure/ ──────────────────────────
+# 302, not 301, so browsers and search engines don't remember it. Delete this
+# block to put the original home page back. force = true is needed because
+# "/" has a real index.html, which Netlify would otherwise serve first.
+[[redirects]]
+  from = "/"
+  to = "/adventure/"
+  status = 302
+  force = true
