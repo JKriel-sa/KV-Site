@@ -136,12 +136,11 @@
 }
 .adv-hero--wild .adv-hero__title .rise:nth-child(2) { padding-left: 0.55em; }
 
-/* Claw marks: three tapered slashes cut out of "Wild" with a mask, so they
-   are true gaps in the letters and never marks on the background. Only the
-   one word is clawed, so "Live" stays whole and readable. */
+/* Claw marks: three long, torn slashes cut out of the whole headline with a
+   mask, so they are true gaps in the letters and never marks on the
+   background. They run through both lines, like one swipe. */
 .adv-clawed {
-  display: inline-block;
-  --claw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-10-10H110V110H-10Z M44 0C47 35 40 70 30 100C43 70 49.5 35 45.2 0Z M54 0C57 35 50 70 40 100C53 70 59.5 35 55.2 0Z M64 0C67 35 60 70 50 100C63 70 69.5 35 65.2 0Z'/%3E%3C/svg%3E");
+  --claw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-10-10H110V110H-10Z M38.0 -6.0 L36.0 3.8 L33.8 10.0 L31.5 18.0 L31.0 27.8 L28.5 34.0 L26.1 42.0 L25.7 51.8 L23.0 58.0 L20.5 66.0 L19.8 75.8 L17.2 82.0 L14.8 90.0 L13.7 99.8 L12.0 106.0 L12.0 104.2 L15.7 98.0 L18.0 90.0 L21.0 80.2 L24.2 74.0 L25.4 66.0 L28.0 56.2 L30.8 50.0 L31.2 42.0 L33.3 32.2 L35.3 26.0 L35.5 18.0 L36.8 8.2 L38.0 2.0 L38.0 -6.0Z M48.0 -4.2 L45.5 2.0 L43.1 10.0 L42.4 19.8 L39.9 26.0 L37.4 34.0 L37.3 43.8 L34.5 50.0 L31.9 58.0 L31.6 67.8 L28.8 74.0 L26.3 82.0 L25.5 91.8 L23.2 98.0 L22.0 106.0 L22.0 106.0 L25.6 96.2 L29.1 90.0 L30.8 82.0 L33.8 72.2 L37.1 66.0 L37.8 58.0 L40.3 48.2 L43.0 42.0 L43.1 34.0 L45.0 24.2 L46.8 18.0 L46.7 10.0 L47.8 0.2 L48.0 -6.0Z M58.0 -6.0 L55.4 2.0 L54.3 11.8 L52.0 18.0 L49.7 26.0 L49.3 35.8 L46.7 42.0 L44.2 50.0 L43.8 59.8 L41.1 66.0 L38.6 74.0 L37.8 83.8 L35.2 90.0 L33.1 98.0 L32.0 107.8 L32.0 106.0 L35.2 98.0 L38.3 88.2 L41.6 82.0 L43.1 74.0 L45.8 64.2 L48.8 58.0 L49.5 50.0 L51.7 40.2 L54.0 34.0 L54.2 26.0 L55.8 16.2 L57.3 10.0 L57.5 2.0 L58.0 -7.8Z'/%3E%3C/svg%3E");
   -webkit-mask: var(--claw) center / 100% 100% no-repeat;
           mask: var(--claw) center / 100% 100% no-repeat;
 }

@@ -289,7 +289,7 @@ def section_page(c):
     else:
         hero_art = '  <div class="adv-grain" aria-hidden="true"></div>'
         title_html = ('<span class="rise"><span>Live</span></span>'
-                      '<span class="rise"><span class="adv-clawed">Wild</span></span>')
+                      '<span class="rise"><span>Wild</span></span>')
 
     what = "\n".join(
         '      <div><h3 class="kv-h3">%s</h3><p>%s</p></div>' % (h, p) for h, p in c["what"])
@@ -333,7 +333,7 @@ def section_page(c):
   <p class="opening__mark adv-mark"><a href="../">Kriel Ventures <span>Adventure</span></a></p>
   <div class="adv-hero__body">
     <p class="adv-eyebrow">{eyebrow}</p>
-    <h1 class="adv-hero__title">{title_html}</h1>
+    <h1 class="adv-hero__title{clawed}">{title_html}</h1>
     <div class="adv-hero__foot">
       <p class="adv-hero__pitch">{pitch}</p>
       <div class="kv-actions">
@@ -412,7 +412,7 @@ def section_page(c):
 </section>
 
 </main>
-""".format(theme=theme, hero_art=hero_art, eyebrow=c["eyebrow"], title_html=title_html,
+""".format(theme=theme, hero_art=hero_art, eyebrow=c["eyebrow"], title_html=title_html, clawed=" adv-clawed" if theme == "wild" else "",
            pitch=c["pitch"], cta=c["cta"], what_title=c["what_title"], what=what,
            rule=rule, how_title=c["how_title"], how=how, safety=safety,
            examples_lede=c["examples_lede"], prices=prices, est_title=c["est_title"],
@@ -457,7 +457,7 @@ def door_page():
     <span class="adv-grain" aria-hidden="true"></span>
     <span class="adv-door__text">
       <span class="adv-eyebrow">Mountain&nbsp;biking&nbsp;· Climbing&nbsp;· Cliff&nbsp;jumping&nbsp;&amp;&nbsp;døds</span>
-      <span class="adv-door__title adv-door__title--wild"><span>Live</span> <span class="adv-clawed">Wild</span></span>
+      <span class="adv-door__title adv-door__title--wild adv-clawed"><span>Live</span> <span>Wild</span></span>
       <span class="adv-door__go">Send it</span>
     </span>
   </a>

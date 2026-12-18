@@ -24,4 +24,7 @@
     # If you edit that line, regenerate it or the reveal animations stop
     # running (the page still works — everything just appears un-animated):
     #   printf "%s" "<the script text>" | openssl dgst -sha256 -binary | openssl base64
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'"
+    # frame-src lets Netlify's review drawer load on deploy previews; without
+    # it default-src blocks the drawer's iframe and previews show a grey,
+    # broken box at the bottom of every page. It allows nothing else.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-src 'self' https://app.netlify.com; frame-ancestors 'self'; object-src 'none'"
