@@ -81,7 +81,7 @@ LAND = {
     "title": "Connect to the Land",
     "config": "pg-land.js",
     "meta": "Adventure photography and film from Kriel Ventures. Hiking stories, multi-day treks and long projects, shot in the field and brought home as images, film and words.",
-    "eyebrow": "Hiking stories · Long projects · Landscape",
+    "eyebrow": "Hiking&nbsp;stories&nbsp;· Long&nbsp;projects&nbsp;· Landscape",
     "pitch": "We walk in with you, carry the kit, and come home with the pictures, the film and the story of the trip. For a weekend on the trail or a season spent going back to the same ridge.",
     "cta": "Price a trip",
     "what_title": "What we bring home.",
@@ -121,7 +121,7 @@ WILD = {
     "title": "Live Wild",
     "config": "pg-wild.js",
     "meta": "Action photography and film from Kriel Ventures. Mountain biking, climbing, cliff jumping and døds, shot with the right cameras and a real safety plan.",
-    "eyebrow": "Mountain biking · Climbing · Cliff jumping & døds",
+    "eyebrow": "Mountain&nbsp;biking&nbsp;· Climbing&nbsp;· Cliff&nbsp;jumping&nbsp;&amp;&nbsp;døds",
     "pitch": "The send, from every angle that matters. Slow motion on the drop, FPV on the line, the stills your sponsor actually wants, and somebody on safety the whole time.",
     "cta": "Price a send",
     "what_title": "What we shoot.",
@@ -206,7 +206,8 @@ def menu(depth, current):
         ("#contact", "Contact", None),
     ]
     lis = "\n".join(
-        '      <li><a href="%s"%s>%s</a></li>' % (
+        '      <li><a class="menu__%s" href="%s"%s>%s</a></li>' % (
+            key if key in ("land", "wild") else "plain",
             "./" if key == current else href,
             ' aria-current="page"' if key == current else "", label)
         for href, label, key in items)
@@ -288,7 +289,7 @@ def section_page(c):
     else:
         hero_art = '  <div class="adv-grain" aria-hidden="true"></div>'
         title_html = ('<span class="rise"><span>Live</span></span>'
-                      '<span class="rise"><span>Wild</span></span>')
+                      '<span class="rise"><span class="adv-clawed">Wild</span></span>')
 
     what = "\n".join(
         '      <div><h3 class="kv-h3">%s</h3><p>%s</p></div>' % (h, p) for h, p in c["what"])
@@ -302,7 +303,13 @@ def section_page(c):
         for name, price, grade, bullets in c["examples"])
     fields = "\n".join('      <input type="hidden" name="%s">' % f for f in NETLIFY_FIELDS)
 
-    rule = profile() if theme == "land" else '<div class="adv-tape-wrap"><div class="adv-tape" aria-hidden="true"><span>Recce · Rig · Send · Cut · Recce · Rig · Send · Cut · Recce · Rig · Send · Cut ·</span></div></div>'
+    # Two identical halves on one track, moved by exactly one half, so the
+    # loop joins with no jump.
+    tape_set = "".join('<span>%s</span>' % w for w in ("Recce", "Rig", "Send", "Cut") * 4)
+    rule = profile() if theme == "land" else (
+        '<div class="adv-tape-wrap"><div class="adv-tape" aria-hidden="true">'
+        '<div class="adv-tape__track"><div class="adv-tape__set">%s</div>'
+        '<div class="adv-tape__set">%s</div></div></div></div>' % (tape_set, tape_set))
 
     safety = ""
     if theme == "wild":
@@ -440,8 +447,8 @@ def door_page():
          sizes="(min-width: 900px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async">
     {topo}
     <span class="adv-door__text">
-      <span class="adv-eyebrow">Hiking stories · Long projects · Landscape</span>
-      <span class="adv-door__title adv-door__title--land">Connect <em>to the</em> Land</span>
+      <span class="adv-eyebrow">Hiking&nbsp;stories&nbsp;· Long&nbsp;projects&nbsp;· Landscape</span>
+      <span class="adv-door__title adv-door__title--land"><span>Connect</span> <span><em>to the</em> Land</span></span>
       <span class="adv-door__go">Slow down</span>
     </span>
   </a>
@@ -449,8 +456,8 @@ def door_page():
   <a class="adv-door__half adv-door__half--wild" href="live-wild/">
     <span class="adv-grain" aria-hidden="true"></span>
     <span class="adv-door__text">
-      <span class="adv-eyebrow">Mountain biking · Climbing · Cliff jumping &amp; døds</span>
-      <span class="adv-door__title adv-door__title--wild adv-clawed"><span>Live</span> <span>Wild</span></span>
+      <span class="adv-eyebrow">Mountain&nbsp;biking&nbsp;· Climbing&nbsp;· Cliff&nbsp;jumping&nbsp;&amp;&nbsp;døds</span>
+      <span class="adv-door__title adv-door__title--wild"><span>Live</span> <span class="adv-clawed">Wild</span></span>
       <span class="adv-door__go">Send it</span>
     </span>
   </a>

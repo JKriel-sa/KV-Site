@@ -61,7 +61,7 @@
 .adv--wild .menu-btn:hover { background: var(--bone); }
 
 .adv-eyebrow {
-  display: block;
+  display: block; text-wrap: balance;
   font-family: var(--label); font-weight: 600;
   font-size: clamp(0.82rem, 0.75rem + 0.25vw, 0.98rem);
   letter-spacing: 0.16em; text-transform: uppercase;
@@ -136,10 +136,12 @@
 }
 .adv-hero--wild .adv-hero__title .rise:nth-child(2) { padding-left: 0.55em; }
 
-/* Claw marks: three tapered slashes cut out of the headline with a mask, so
-   they are true gaps in the letters and never marks on the background. */
-.adv-clawed, .adv-hero--wild .adv-hero__title {
-  --claw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-10-10H110V110H-10Z M66 0C69 35 62 70 52 100C65 70 71.5 35 67.2 0Z M74 0C77 35 70 70 60 100C73 70 79.5 35 75.2 0Z M82 0C85 35 78 70 68 100C81 70 87.5 35 83.2 0Z'/%3E%3C/svg%3E");
+/* Claw marks: three tapered slashes cut out of "Wild" with a mask, so they
+   are true gaps in the letters and never marks on the background. Only the
+   one word is clawed, so "Live" stays whole and readable. */
+.adv-clawed {
+  display: inline-block;
+  --claw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-10-10H110V110H-10Z M44 0C47 35 40 70 30 100C43 70 49.5 35 45.2 0Z M54 0C57 35 50 70 40 100C53 70 59.5 35 55.2 0Z M64 0C67 35 60 70 50 100C63 70 69.5 35 65.2 0Z'/%3E%3C/svg%3E");
   -webkit-mask: var(--claw) center / 100% 100% no-repeat;
           mask: var(--claw) center / 100% 100% no-repeat;
 }
@@ -199,11 +201,14 @@
   font-size: clamp(1.3rem, 1rem + 1.6vw, 2.4rem);
   text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;
 }
-.adv-tape span { display: inline-block; padding-left: 2vw; }
+.adv-tape__track { display: flex; width: max-content; }
+.adv-tape__set { display: flex; flex: none; }
+.adv-tape__set span { padding-right: 0.9em; }
+.adv-tape__set span::after { content: "·"; padding-left: 0.9em; }
 @media (prefers-reduced-motion: no-preference) {
-  .adv-tape span { animation: adv-tape 22s linear infinite; }
+  .adv-tape__track { animation: adv-tape 28s linear infinite; will-change: transform; }
 }
-@keyframes adv-tape { to { transform: translateX(-50%); } }
+@keyframes adv-tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Safety: the one orange slab on the page. */
 .adv-safety { background: var(--tan); color: var(--ink); }
@@ -247,6 +252,19 @@
 .adv--wild .kv-contact .kv-h3 { font-family: var(--label); font-weight: 800; font-style: italic; text-transform: uppercase; }
 .adv--wild .kv-email { font-family: var(--label); font-weight: 800; font-style: italic; letter-spacing: 0; }
 
+/* Square corners in the estimator too, to match the rest of each side. */
+.adv #estimate *, .adv .pg__beacon { border-radius: 0; }
+.adv--wild #estimate *, .adv--wild .pg__beacon { border-radius: 2px; }
+.adv .pg__btn--go { background: var(--tan); color: var(--ink); }
+.adv .pg__btn--go:hover { background: var(--bone); }
+.adv--wild .pg__btn { font-family: var(--label); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.1rem; }
+
+/* Menu: each side's name is set in that side's own face. */
+.adv .menu__list a.menu__plain { font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); }
+.adv .menu__list a.menu__land { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+.adv .menu__list a.menu__wild { font-family: "Rubik Distressed", Impact, sans-serif; text-transform: uppercase; color: #FF5A1F; }
+.adv .menu__list a.menu__wild:hover { color: var(--bone); }
+
 /* --- Contact and cross-link -------------------------------------------------- */
 .adv-contact { background: var(--ink); color: var(--bone); }
 .adv-cross {
@@ -277,7 +295,7 @@
 .adv-door__half {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: flex-end;
-  min-height: 62svh;
+  min-height: 56svh;
   padding: clamp(5rem, 10vh, 7rem) var(--edge) clamp(2rem, 6vh, 4rem);
   text-decoration: none; color: var(--bone);
 }
@@ -299,17 +317,18 @@
 }
 .adv-door__text { display: grid; gap: 1rem; }
 .adv-door__half--wild .adv-eyebrow { color: #FF5A1F; font-family: "Barlow Condensed", sans-serif; }
-.adv-door__half--land .adv-eyebrow { color: #D49A4A; }
+.adv-door__half--land .adv-eyebrow { color: #EFEBE1; text-shadow: 0 1px 12px rgba(31,33,28,0.6); }
 .adv-door__title { display: block; line-height: 0.9; }
 .adv-door__title--land {
   font-family: "Fraunces", Georgia, serif; font-weight: 400;
   font-variation-settings: "opsz" 144;
-  font-size: clamp(3rem, 1rem + 6vw, 7.5rem); letter-spacing: -0.025em;
+  font-size: clamp(3.4rem, 1rem + 6vw, 7.5rem); letter-spacing: -0.025em;
 }
+.adv-door__title--land > span { display: block; }
 .adv-door__title--wild {
   position: relative; width: max-content; max-width: 100%; line-height: 0.82;
   font-family: "Rubik Distressed", Impact, sans-serif;
-  font-size: clamp(4.2rem, 1rem + 9vw, 10rem); text-transform: uppercase;
+  font-size: clamp(3.7rem, 1rem + 6.6vw, 8.25rem); text-transform: uppercase;
   color: #FF5A1F; transform: skewX(-8deg); transform-origin: 0 100%;
 }
 .adv-door__go {
