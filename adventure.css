@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Kriel Ventures — Adventure
+   Layers on styles.css and v2.css. The pages reuse the kv- components (lists,
+   steps, prices, contact, the estimator) and re-skin them by swapping the
+   same tokens (--ink, --bone, --tan, --display, --ui) per side.
+
+   Connect to the Land borrows from the outdoor heritage brands: photography
+   carries the page, sharp corners, earth colours, an editorial serif, and the
+   data of a trail (an elevation profile, contour lines) as the only ornament.
+
+   Live Wild borrows from action sport: black, one hazard orange, a torn
+   display face, and three claw marks cut through the headline.
+   ========================================================================== */
+
+/* --- Tokens, per side ------------------------------------------------------ */
+.adv--land, .adv--door {
+  --ink:      #1F211C;   /* granite */
+  --ink-2:    #282B24;
+  --bone:     #EFEBE1;   /* chalk */
+  --bone-2:   #E2DDD0;
+  --ink-soft: #A9A596;   /* 6.9:1 on granite */
+  --tan:      #D49A4A;   /* ochre: 7.1:1 on granite */
+  --tan-deep: #8A5717;   /* ochre for text on chalk: 5.3:1 */
+  --lichen:   #6E7B54;
+  --display:  "Fraunces", "Iowan Old Style", Georgia, serif;
+  --ui:       "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --label:    "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rule-dark:  rgba(239, 235, 225, 0.16);
+  --rule-light: rgba(31, 33, 28, 0.16);
+  --chip:     #EFEBE1;
+}
+.adv--door { --ink: #121310; }
+
+.adv--wild {
+  --ink:      #0A0A0A;
+  --ink-2:    #161616;
+  --bone:     #F4F1EA;
+  --bone-2:   #FF5A1F;
+  --ink-soft: #9C9890;
+  --tan:      #FF5A1F;   /* hazard: 6.3:1 on black */
+  --tan-deep: #FF5A1F;
+  --display:  "Rubik Distressed", "Impact", "Arial Black", sans-serif;
+  --ui:       "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --label:    "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rule-dark:  rgba(244, 241, 234, 0.18);
+  --rule-light: rgba(244, 241, 234, 0.18);
+  --chip:     #FF5A1F;
+}
+
+[data-theme] [data-key] { --accent: var(--tan); }
+
+.adv { background: var(--ink); color: var(--bone); }
+.adv ::selection { background: var(--tan); color: var(--ink); }
+
+/* Square corners everywhere on the land side; a hard 2px on the wild side. */
+.adv--land .kv-btn, .adv--door .kv-btn { border-radius: 0; }
+.adv--wild .kv-btn { border-radius: 2px; text-transform: uppercase; font-family: var(--label); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; }
+.adv .kv-btn--primary:hover { background: var(--bone); color: var(--ink); }
+.adv .menu-btn { border-radius: 0; }
+.adv--wild .menu-btn { color: var(--ink); font-family: var(--label); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.adv--wild .menu-btn:hover { background: var(--bone); }
+
+.adv-eyebrow {
+  display: block; text-wrap: balance;
+  font-family: var(--label); font-weight: 600;
+  font-size: clamp(0.82rem, 0.75rem + 0.25vw, 0.98rem);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--tan);
+}
+
+.adv-mark span {
+  margin-left: 0.5em; padding-left: 0.6em;
+  border-left: 1px solid currentColor;
+  font-weight: 500; opacity: 0.8;
+}
+
+/* --- Section hero ------------------------------------------------------------ */
+.adv-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 94svh;
+  display: grid; grid-template-rows: auto 1fr;
+  padding: clamp(1.5rem, 2.6vw, 2.4rem) var(--edge) clamp(2.5rem, 6vh, 4rem);
+  background: var(--ink); color: var(--bone);
+}
+.adv-hero__img {
+  position: absolute; inset: 0; z-index: -3;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+}
+.adv-hero__scrim {
+  position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(31,33,28,0.55) 0%, rgba(31,33,28,0.1) 35%, rgba(31,33,28,0.55) 65%, rgba(31,33,28,0.96) 100%);
+}
+.adv-hero__body { align-self: end; display: grid; gap: 1.25rem; }
+.adv-hero__foot { display: grid; gap: 0.5rem 3rem; align-items: end; margin-top: 0.75rem; }
+@media (min-width: 900px) { .adv-hero__foot { grid-template-columns: minmax(0, 46ch) auto; justify-content: space-between; } }
+.adv-hero__pitch { font-size: clamp(1.05rem, 1rem + 0.45vw, 1.3rem); line-height: 1.5; max-width: 46ch; }
+.adv-hero__foot .kv-actions { margin-top: 1.25rem; }
+
+.adv-hero--land .adv-eyebrow { color: var(--bone); text-shadow: 0 1px 12px rgba(31,33,28,0.6); }
+
+/* Contour lines over the photograph. */
+.topo {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  fill: none; stroke: var(--bone); stroke-width: 1; opacity: 0.16;
+  vector-effect: non-scaling-stroke;
+}
+.topo path { vector-effect: non-scaling-stroke; }
+
+/* Land headline: a big editorial serif, with "to the" set small in the
+   condensed label face between the two words, the way a map labels a route. */
+.adv-hero--land .adv-hero__title {
+  font-family: var(--display); font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(3.4rem, 0.8rem + 10vw, 10.5rem);
+  line-height: 0.9; letter-spacing: -0.025em;
+}
+.adv-hero--land .adv-hero__title em,
+.adv-door__title--land em {
+  font-family: var(--label); font-style: normal; font-weight: 600;
+  font-size: 0.24em; letter-spacing: 0.22em; text-transform: uppercase;
+  vertical-align: 0.9em; margin-right: 0.35em; color: var(--tan);
+}
+
+/* Wild headline: torn, huge, slanted, with three claw marks cut through it.
+   The marks are filled with the page colour, so they read as cuts. */
+.adv-hero--wild { background: var(--ink); }
+/* The photo is greyscale in the file itself; the scrim keeps the orange
+   headline the only colour on screen and the pitch readable. */
+.adv-hero__img--wild { object-position: 55% 40%; }
+.adv-hero__scrim--wild {
+  background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.45) 40%, rgba(10,10,10,0.75) 72%, rgba(10,10,10,0.97) 100%);
+}
+.adv-hero--wild .adv-hero__title {
+  position: relative;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(5rem, 1rem + 19vw, 19rem);
+  line-height: 0.8; letter-spacing: -0.01em;
+  text-transform: uppercase; color: var(--tan);
+  transform: skewX(-8deg); transform-origin: 0 100%;
+  width: max-content; max-width: 100%;
+}
+.adv-hero--wild .adv-hero__title .rise:nth-child(2) { padding-left: 0.55em; }
+
+/* Claw marks: three long, torn slashes cut out of the whole headline with a
+   mask, so they are true gaps in the letters and never marks on the
+   background. They run through both lines, like one swipe. */
+.adv-clawed {
+  --claw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-10-10H110V110H-10Z M38.0 -6.0 L36.0 3.8 L33.8 10.0 L31.5 18.0 L31.0 27.8 L28.5 34.0 L26.1 42.0 L25.7 51.8 L23.0 58.0 L20.5 66.0 L19.8 75.8 L17.2 82.0 L14.8 90.0 L13.7 99.8 L12.0 106.0 L12.0 104.2 L15.7 98.0 L18.0 90.0 L21.0 80.2 L24.2 74.0 L25.4 66.0 L28.0 56.2 L30.8 50.0 L31.2 42.0 L33.3 32.2 L35.3 26.0 L35.5 18.0 L36.8 8.2 L38.0 2.0 L38.0 -6.0Z M48.0 -4.2 L45.5 2.0 L43.1 10.0 L42.4 19.8 L39.9 26.0 L37.4 34.0 L37.3 43.8 L34.5 50.0 L31.9 58.0 L31.6 67.8 L28.8 74.0 L26.3 82.0 L25.5 91.8 L23.2 98.0 L22.0 106.0 L22.0 106.0 L25.6 96.2 L29.1 90.0 L30.8 82.0 L33.8 72.2 L37.1 66.0 L37.8 58.0 L40.3 48.2 L43.0 42.0 L43.1 34.0 L45.0 24.2 L46.8 18.0 L46.7 10.0 L47.8 0.2 L48.0 -6.0Z M58.0 -6.0 L55.4 2.0 L54.3 11.8 L52.0 18.0 L49.7 26.0 L49.3 35.8 L46.7 42.0 L44.2 50.0 L43.8 59.8 L41.1 66.0 L38.6 74.0 L37.8 83.8 L35.2 90.0 L33.1 98.0 L32.0 107.8 L32.0 106.0 L35.2 98.0 L38.3 88.2 L41.6 82.0 L43.1 74.0 L45.8 64.2 L48.8 58.0 L49.5 50.0 L51.7 40.2 L54.0 34.0 L54.2 26.0 L55.8 16.2 L57.3 10.0 L57.5 2.0 L58.0 -7.8Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--claw) center / 100% 100% no-repeat;
+          mask: var(--claw) center / 100% 100% no-repeat;
+}
+
+/* Film grain on black, so the wild side is not flat digital black. */
+.adv-grain {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.22; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.adv-hero--wild::after {
+  /* one hazard slash across the back of the hero */
+  content: ""; position: absolute; z-index: -2;
+  width: 180%; height: 14vh; left: -40%; top: 34%;
+  background: var(--tan); opacity: 0.07;
+  transform: rotate(-12deg);
+}
+
+/* --- Sections ---------------------------------------------------------------- */
+.adv--land .adv-what { background: var(--bone); color: var(--ink); }
+.adv--land .adv-how  { background: var(--bone); color: var(--ink); padding-top: clamp(2rem, 5vh, 3.5rem); }
+.adv--land .adv-what .kv-list .kv-h3,
+.adv--land .adv-how .kv-step .kv-h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; }
+.adv--land .kv-h2 { font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; font-variation-settings: "opsz" 120; }
+.adv--land .kv-h3 { letter-spacing: -0.01em; }
+.adv--land .kv-step::before { font-family: var(--label); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.18em; content: "Stage " counter(step); color: var(--tan-deep); }
+
+/* The elevation profile: the rule between what we make and how. */
+.profile {
+  display: block; width: 100%; height: clamp(48px, 7vw, 90px);
+  background: var(--bone);
+  fill: none; stroke: var(--tan-deep); stroke-width: 1.5;
+  padding: 0 var(--edge);
+}
+.profile path { vector-effect: non-scaling-stroke; }
+
+/* Wild sections stay on black; headings in the torn face, body in Barlow. */
+.adv--wild .adv-what, .adv--wild .adv-how { background: var(--ink); color: var(--bone); }
+.adv--wild .kv-h2 { text-transform: uppercase; letter-spacing: 0; line-height: 0.95; max-width: 18ch; }
+.adv--wild .kv-list > div, .adv--wild .kv-step { border-color: var(--rule-dark); }
+.adv--wild .kv-list > div:last-child { border-color: var(--rule-dark); }
+.adv--wild .kv-list .kv-h3,
+.adv--wild .kv-step .kv-h3 {
+  font-family: var(--label); font-weight: 800; font-style: italic;
+  text-transform: uppercase; letter-spacing: 0.01em; font-size: 1.5rem;
+}
+.adv--wild .kv-list .kv-h3 { color: var(--tan); }
+.adv--wild .kv-step::before { color: var(--tan); font-size: 3rem; }
+
+/* The tape: the four stages of a send, on a running hazard strip. */
+.adv-tape-wrap { overflow: hidden; padding: 1rem 0; background: var(--ink); }
+.adv-tape {
+  overflow: hidden; background: var(--tan); color: var(--ink);
+  transform: rotate(-1.6deg) scale(1.03);
+  padding: 0.6rem 0;
+  font-family: var(--label); font-weight: 800; font-style: italic;
+  font-size: clamp(1.3rem, 1rem + 1.6vw, 2.4rem);
+  text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;
+}
+.adv-tape__track { display: flex; width: max-content; }
+.adv-tape__set { display: flex; flex: none; }
+.adv-tape__set span { padding-right: 0.9em; }
+.adv-tape__set span::after { content: "·"; padding-left: 0.9em; }
+@media (prefers-reduced-motion: no-preference) {
+  .adv-tape__track { animation: adv-tape 28s linear infinite; will-change: transform; }
+}
+@keyframes adv-tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Safety: the one orange slab on the page. */
+.adv-safety { background: var(--tan); color: var(--ink); }
+.adv-safety .kv-h2 { color: var(--ink); }
+.adv-safety .kv-lede { color: var(--ink); opacity: 1; }
+.adv-safety__grid { display: grid; gap: 1.5rem 4rem; }
+@media (min-width: 900px) { .adv-safety__grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.adv-safety__small { margin-top: 1.25rem; font-weight: 700; }
+
+/* --- Examples ---------------------------------------------------------------- */
+.adv-costs { background: var(--ink); }
+.adv-price__grade {
+  display: inline-block; margin-bottom: 0.75rem;
+  font-family: var(--label); font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--tan);
+}
+.adv--land .adv-price__grade::before {
+  content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.5em;
+  border-left: 0.38em solid transparent; border-right: 0.38em solid transparent;
+  border-bottom: 0.62em solid currentColor;
+}
+.adv--wild .adv-price__grade { background: var(--tan); color: var(--ink); padding: 0.15rem 0.5rem; font-weight: 800; }
+.adv--land .kv-price__num { font-weight: 400; letter-spacing: -0.02em; }
+.adv--wild .kv-price__num { font-family: var(--label); font-weight: 800; font-style: italic; font-size: clamp(2.6rem, 1rem + 3vw, 4rem); }
+.adv--wild .kv-price__name { text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* --- Estimator re-skin -------------------------------------------------------
+   pg.css hard-codes near-black surfaces for the dark theme. On granite they
+   read as holes, so lift them to the page colour. */
+.adv--land .pgf__input, .adv--land .pgf__select, .adv--land .pgf__textarea,
+.adv--land .pgc { background: var(--ink); }
+.adv--land .pgc:has(input:checked) { background: #343830; }
+.adv .pgf__input, .adv .pgf__select, .adv .pgf__textarea, .adv .pgc { border-radius: 0; }
+.adv--wild #estimate { --display: "Barlow Condensed", "Arial Narrow", sans-serif; }
+.adv--wild #estimate .pg__steptitle, .adv--wild #estimate .pg__title { font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.01em; }
+.adv--wild #estimate .kv-h2 { font-family: "Rubik Distressed", Impact, sans-serif; font-style: normal; }
+
+.adv--land .pg__app { background: #262922; }
+.adv--land .pgx__card { background: var(--ink); }
+.adv--wild .kv-contact .kv-h3 { font-family: var(--label); font-weight: 800; font-style: italic; text-transform: uppercase; }
+.adv--wild .kv-email { font-family: var(--label); font-weight: 800; font-style: italic; letter-spacing: 0; }
+
+/* Square corners in the estimator too, to match the rest of each side. */
+.adv #estimate *, .adv .pg__beacon { border-radius: 0; }
+.adv--wild #estimate *, .adv--wild .pg__beacon { border-radius: 2px; }
+.adv .pg__btn--go { background: var(--tan); color: var(--ink); }
+.adv .pg__btn--go:hover { background: var(--bone); }
+.adv--wild .pg__btn { font-family: var(--label); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.1rem; }
+
+/* Menu: each side's name is set in that side's own face. */
+.adv .menu__list a.menu__plain { font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); }
+.adv .menu__list a.menu__land { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+.adv .menu__list a.menu__wild { font-family: "Rubik Distressed", Impact, sans-serif; text-transform: uppercase; color: #FF5A1F; }
+.adv .menu__list a.menu__wild:hover { color: var(--bone); }
+
+/* --- Contact and cross-link -------------------------------------------------- */
+.adv-contact { background: var(--ink); color: var(--bone); }
+.adv-cross {
+  display: grid; gap: 0.4rem;
+  margin-bottom: clamp(3rem, 8vh, 5rem); padding: clamp(1.5rem, 4vw, 2.5rem);
+  text-decoration: none; border: 1px solid var(--rule-dark);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.adv-cross:hover { border-color: var(--tan); }
+.adv-cross__line { color: var(--ink-soft); max-width: 50ch; }
+.adv-cross__name { font-size: clamp(2.2rem, 1rem + 4vw, 4.5rem); line-height: 1; }
+.adv-cross--wild .adv-cross__name { font-family: "Rubik Distressed", Impact, sans-serif; color: #FF5A1F; text-transform: uppercase; }
+.adv-cross--land .adv-cross__name { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; color: #EFEBE1; }
+.adv-cross--land:hover .adv-cross__name { color: #D49A4A; }
+
+/* ==========================================================================
+   The door: /adventure/
+   ========================================================================== */
+.adv-door {
+  position: relative;
+  display: grid; min-height: 100svh;
+}
+@media (min-width: 900px) { .adv-door { grid-template-columns: 1fr 1fr; } }
+.adv-door > .adv-mark {
+  position: absolute; z-index: 5;
+  top: clamp(1.5rem, 2.6vw, 2.4rem); left: var(--edge);
+}
+.adv-door__half {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: 56svh;
+  padding: clamp(5rem, 10vh, 7rem) var(--edge) clamp(2rem, 6vh, 4rem);
+  text-decoration: none; color: var(--bone);
+}
+@media (min-width: 900px) { .adv-door__half { min-height: 100svh; } }
+.adv-door__half img {
+  position: absolute; inset: 0; z-index: -3;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+  transition: transform 1.2s var(--ease);
+}
+.adv-door__half--land::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(31,33,28,0.35), rgba(31,33,28,0.1) 40%, rgba(31,33,28,0.92));
+}
+.adv-door__half--wild { background: #0A0A0A; }
+.adv-door__half--wild img { object-position: 55% 40%; }
+.adv-door__half--wild::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(10,10,10,0.5), rgba(10,10,10,0.35) 40%, rgba(10,10,10,0.94));
+}
+.adv-door__half--wild::after {
+  content: ""; position: absolute; z-index: -2;
+  width: 200%; height: 18%; left: -50%; top: 30%;
+  background: #FF5A1F; opacity: 0.08; transform: rotate(-14deg);
+}
+.adv-door__text { display: grid; gap: 1rem; }
+.adv-door__half--wild .adv-eyebrow { color: #FF5A1F; font-family: "Barlow Condensed", sans-serif; }
+/* Over the photo, the small orange label sits on a black tag so it stays legible. */
+.adv-hero--wild .adv-eyebrow, .adv-door__half--wild .adv-eyebrow {
+  justify-self: start; width: fit-content; background: #0A0A0A; padding: 0.3em 0.6em;
+}
+.adv-door__half--land .adv-eyebrow { color: #EFEBE1; text-shadow: 0 1px 12px rgba(31,33,28,0.6); }
+.adv-door__title { display: block; line-height: 0.9; }
+.adv-door__title--land {
+  font-family: "Fraunces", Georgia, serif; font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(3.4rem, 1rem + 6vw, 7.5rem); letter-spacing: -0.025em;
+}
+.adv-door__title--land > span { display: block; }
+.adv-door__title--wild {
+  position: relative; width: max-content; max-width: 100%; line-height: 0.82;
+  font-family: "Rubik Distressed", Impact, sans-serif;
+  font-size: clamp(3.7rem, 1rem + 6.6vw, 8.25rem); text-transform: uppercase;
+  color: #FF5A1F; transform: skewX(-8deg); transform-origin: 0 100%;
+}
+.adv-door__go {
+  justify-self: start;
+  font-family: "Barlow Condensed", sans-serif; font-weight: 600;
+  font-size: 1rem; letter-spacing: 0.16em; text-transform: uppercase;
+  padding-bottom: 0.25rem; border-bottom: 2px solid currentColor;
+}
+.adv-door__title--wild > span { display: block; }
+.adv-door__title--wild > span + span { padding-left: 0.5em; }
+.adv-door__half--wild .adv-door__go { color: #FF5A1F; }
+.adv-door__half:hover img { transform: scale(1.04); }
+.adv-door__half--wild .adv-door__title { transition: transform 0.3s var(--ease); }
+.adv-door__half--wild:hover .adv-door__title { transform: skewX(-12deg) translateX(0.08em); }
+.adv-door__half:focus-visible { outline: 3px solid var(--bone); outline-offset: -6px; }
+
+.adv-intro { background: var(--bone); color: var(--ink); }
+.adv-intro__grid { display: grid; gap: 1.5rem 4rem; }
+@media (min-width: 900px) { .adv-intro__grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.adv-intro .kv-h2 { letter-spacing: -0.02em; }
+.adv-intro .kv-lede { margin-top: 0; }
+.adv-intro .kv-btn--primary { background: var(--ink); color: var(--bone); }
+.adv-intro .kv-btn--primary:hover { background: var(--tan-deep); color: var(--bone); }
+
+/* --- Reduced motion ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .adv-door__half img, .adv-door__half--wild .adv-door__title { transition: none; }
+}
