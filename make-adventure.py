@@ -174,7 +174,7 @@ def head(title, meta, fonts, depth, theme):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{meta}">
-<meta property="og:image" content="{up}images/photography-2000.jpg">
+<meta property="og:image" content="{up}images/{og}-2000.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,7 +192,7 @@ def head(title, meta, fonts, depth, theme):
 
 <a class="skip-link" href="#content">Skip to content</a>
 """.format(title=title, meta=meta, fonts=FONTS[fonts], up=up, inline_js=INLINE_JS,
-           theme=theme, theme_color="#0A0A0A" if theme == "wild" else "#1F211C")
+           theme=theme, og="wild-paraglide" if theme == "wild" else "land-rhino", theme_color="#0A0A0A" if theme == "wild" else "#1F211C")
 
 
 def menu(depth, current):
@@ -280,14 +280,18 @@ def section_page(c):
     theme = c["theme"]
 
     if theme == "land":
-        hero_art = """  <img class="adv-hero__img" src="{up}images/photography-2000.jpg"
-       srcset="{up}images/photography-1200.jpg 1200w, {up}images/photography-2000.jpg 2000w"
-       sizes="100vw" alt="A photographer on a rock outcrop above a valley of cloud" fetchpriority="high" decoding="async">
+        hero_art = """  <img class="adv-hero__img" src="{up}images/land-rhino-2000.jpg"
+       srcset="{up}images/land-rhino-1200.jpg 1200w, {up}images/land-rhino-2000.jpg 2000w"
+       sizes="100vw" alt="A white rhino walking towards the camera through long dry grass" fetchpriority="high" decoding="async">
   <div class="adv-hero__scrim" aria-hidden="true"></div>
   {topo}""".format(up=up, topo=topo())
         title_html = '<span class="rise"><span>Connect</span></span><span class="rise"><span><em>to the</em> Land</span></span>'
     else:
-        hero_art = '  <div class="adv-grain" aria-hidden="true"></div>'
+        hero_art = """  <img class="adv-hero__img adv-hero__img--wild" src="{up}images/wild-paraglide-2000.jpg"
+       srcset="{up}images/wild-paraglide-1200.jpg 1200w, {up}images/wild-paraglide-2000.jpg 2000w"
+       sizes="100vw" alt="Tandem paragliding high above a coastal city, in black and white" fetchpriority="high" decoding="async">
+  <div class="adv-hero__scrim adv-hero__scrim--wild" aria-hidden="true"></div>
+  <div class="adv-grain" aria-hidden="true"></div>""".format(up=up)
         title_html = ('<span class="rise"><span>Live</span></span>'
                       '<span class="rise"><span>Wild</span></span>')
 
@@ -442,8 +446,8 @@ def door_page():
   <h1 class="visually-hidden">Kriel Ventures Adventure: Connect to the Land, or Live Wild</h1>
 
   <a class="adv-door__half adv-door__half--land" href="connect-to-the-land/">
-    <img src="{up}images/photography-1200.jpg"
-         srcset="{up}images/photography-1200.jpg 1200w, {up}images/photography-2000.jpg 2000w"
+    <img src="{up}images/land-rhino-1200.jpg"
+         srcset="{up}images/land-rhino-1200.jpg 1200w, {up}images/land-rhino-2000.jpg 2000w"
          sizes="(min-width: 900px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async">
     {topo}
     <span class="adv-door__text">
@@ -454,6 +458,9 @@ def door_page():
   </a>
 
   <a class="adv-door__half adv-door__half--wild" href="live-wild/">
+    <img src="{up}images/wild-paraglide-1200.jpg"
+         srcset="{up}images/wild-paraglide-1200.jpg 1200w, {up}images/wild-paraglide-2000.jpg 2000w"
+         sizes="(min-width: 900px) 50vw, 100vw" alt="" decoding="async">
     <span class="adv-grain" aria-hidden="true"></span>
     <span class="adv-door__text">
       <span class="adv-eyebrow">Mountain&nbsp;biking&nbsp;· Climbing&nbsp;· Cliff&nbsp;jumping&nbsp;&amp;&nbsp;døds</span>

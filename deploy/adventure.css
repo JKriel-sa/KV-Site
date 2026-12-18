@@ -84,7 +84,7 @@
 }
 .adv-hero__img {
   position: absolute; inset: 0; z-index: -3;
-  width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
 }
 .adv-hero__scrim {
   position: absolute; inset: 0; z-index: -2;
@@ -125,6 +125,12 @@
 /* Wild headline: torn, huge, slanted, with three claw marks cut through it.
    The marks are filled with the page colour, so they read as cuts. */
 .adv-hero--wild { background: var(--ink); }
+/* The photo is greyscale in the file itself; the scrim keeps the orange
+   headline the only colour on screen and the pitch readable. */
+.adv-hero__img--wild { object-position: 55% 40%; }
+.adv-hero__scrim--wild {
+  background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.45) 40%, rgba(10,10,10,0.75) 72%, rgba(10,10,10,0.97) 100%);
+}
 .adv-hero--wild .adv-hero__title {
   position: relative;
   font-family: var(--display); font-weight: 400;
@@ -301,7 +307,7 @@
 @media (min-width: 900px) { .adv-door__half { min-height: 100svh; } }
 .adv-door__half img {
   position: absolute; inset: 0; z-index: -3;
-  width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
   transition: transform 1.2s var(--ease);
 }
 .adv-door__half--land::before {
@@ -309,6 +315,11 @@
   background: linear-gradient(180deg, rgba(31,33,28,0.35), rgba(31,33,28,0.1) 40%, rgba(31,33,28,0.92));
 }
 .adv-door__half--wild { background: #0A0A0A; }
+.adv-door__half--wild img { object-position: 55% 40%; }
+.adv-door__half--wild::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, rgba(10,10,10,0.5), rgba(10,10,10,0.35) 40%, rgba(10,10,10,0.94));
+}
 .adv-door__half--wild::after {
   content: ""; position: absolute; z-index: -2;
   width: 200%; height: 18%; left: -50%; top: 30%;
@@ -316,6 +327,10 @@
 }
 .adv-door__text { display: grid; gap: 1rem; }
 .adv-door__half--wild .adv-eyebrow { color: #FF5A1F; font-family: "Barlow Condensed", sans-serif; }
+/* Over the photo, the small orange label sits on a black tag so it stays legible. */
+.adv-hero--wild .adv-eyebrow, .adv-door__half--wild .adv-eyebrow {
+  justify-self: start; width: fit-content; background: #0A0A0A; padding: 0.3em 0.6em;
+}
 .adv-door__half--land .adv-eyebrow { color: #EFEBE1; text-shadow: 0 1px 12px rgba(31,33,28,0.6); }
 .adv-door__title { display: block; line-height: 0.9; }
 .adv-door__title--land {
