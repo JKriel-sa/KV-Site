@@ -293,10 +293,6 @@
   display: grid; min-height: 100svh;
 }
 @media (min-width: 900px) { .adv-door { grid-template-columns: 1fr 1fr; } }
-.adv-door > .adv-mark {
-  position: absolute; z-index: 5;
-  top: clamp(1.5rem, 2.6vw, 2.4rem); left: var(--edge);
-}
 .adv-door__half {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: flex-end;
@@ -367,7 +363,53 @@
 .adv-intro .kv-btn--primary { background: var(--ink); color: var(--bone); }
 .adv-intro .kv-btn--primary:hover { background: var(--tan-deep); color: var(--bone); }
 
+/* --- /adventure/: the title and the slideshow ------------------------------ */
+.adv-show {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100svh; min-height: 480px; background: #0A0A0A; color: #F4F1EA;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(1.5rem, 2.6vw, 2.4rem) var(--edge) clamp(1.25rem, 3vh, 2rem);
+}
+.adv-show .adv-mark { text-shadow: 0 0 14px rgba(10,10,10,0.8); }
+.adv-slide { position: absolute; inset: 0; z-index: -2; opacity: 0; visibility: hidden; transition: opacity 1.1s linear, visibility 0s 1.1s; }
+.adv-slide.is-on { opacity: 1; visibility: visible; transition: opacity 1.1s linear; }
+.adv-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.adv-slide--joy img { object-position: 50% 30%; }
+.adv-slide--trail img { object-position: 40% 50%; }
+.adv-slide--city img { object-position: 65% 45%; }
+.adv-show::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,10,10,0.45), transparent 26% 48%, rgba(10,10,10,0.78));
+}
+.adv-show__title {
+  margin-top: auto; text-transform: uppercase; white-space: nowrap;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800;
+  /* nine letters, edge to edge */
+  font-size: min(calc((100vw - 2 * var(--edge)) / 4.27), 62svh); line-height: 0.78; letter-spacing: -0.012em;
+  margin-left: -0.03em; padding-bottom: 0.1em;
+}
+.adv-show__bar { display: flex; gap: 0.5rem; }
+.adv-show__bar[hidden] { display: none; }
+.adv-show__bar button {
+  min-height: 46px; min-width: 5.75rem; padding: 0 1rem; cursor: pointer;
+  background: rgba(10,10,10,0.55); color: inherit; border: 1px solid rgba(244,241,234,0.6);
+  font: 700 1rem/1 var(--ui);
+}
+.adv-show__bar button:hover { background: #F4F1EA; color: #0A0A0A; }
+
+/* --- Cars ------------------------------------------------------------------- */
+.adv-cars { background: #0A0A0A; color: #F4F1EA; display: grid; }
+.adv-cars img { width: 100%; height: 100%; object-fit: cover; }
+.adv-cars__text { align-self: end; padding: clamp(2rem, 4vw, 3.5rem) var(--edge) clamp(3rem, 6vw, 5rem); }
+.adv-cars__title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(4.5rem, 13vw, 12rem); line-height: 0.8;
+}
+.adv-cars .kv-btn--primary { background: #FF5A1F; color: #0A0A0A; }
+@media (min-width: 900px) { .adv-cars { grid-template-columns: 62fr 38fr; } }
+
 /* --- Reduced motion ---------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .adv-door__half img, .adv-door__half--wild .adv-door__title { transition: none; }
+  .adv-slide, .adv-slide.is-on { transition: none; }
 }

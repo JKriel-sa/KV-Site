@@ -3,7 +3,7 @@
 
     python3 make-adventure.py   # then ./build.sh
 
-/adventure/                       the door: pick a pace
+/adventure/                       a slideshow, then the door: pick a pace
 /adventure/connect-to-the-land/   hiking stories, treks, long projects
 /adventure/live-wild/             mountain biking, climbing, cliff jumping, døds
 
@@ -31,7 +31,7 @@ NETLIFY_FIELDS = [
 FONTS = {
     "land": "family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Rubik+Distressed&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600",
     "wild": "family=Rubik+Distressed&family=Fraunces:opsz,wght@9..144,400&family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800",
-    "door": "family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Rubik+Distressed&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600",
+    "door": "family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Rubik+Distressed&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;800",
 }
 
 # --- Drawn elements ----------------------------------------------------------
@@ -154,6 +154,32 @@ WILD = {
     "est_lede": "Tell us the sport, the line and what you want back, and you'll get a costed estimate, with the safety crew already in it, in about three minutes.",
     "other": ("connect-to-the-land", "Connect to the Land", "Slower? Hiking stories, long treks and season-long projects are on the other side."),
 }
+
+
+# The slideshow at the top of /adventure/: name, alt text. The
+# files are images/portfolio-<name>-1200.jpg and -2000.jpg.
+SLIDES = [
+    ("joy", "A fisherman in a white shirt seen from behind, looking out to sea"),
+    ("catch", "A marlin on the deck of a boat, bill toward the camera"),
+    ("boat", "A rider leans back on a wakeboard, holding a yellow tow rope"),
+    ("city", "Two paragliders strapped together high above a coastal city"),
+    ("rhino", "A rhino facing the camera in long dry grass"),
+    ("sled", "A barefoot rider shouting as he slides down a white slope on a red sled"),
+    ("trail", "Two hikers picking their way down a steep, overgrown hillside"),
+]
+
+
+def slides(up):
+    """Only the first picture is in the markup; adventure.js fetches each of the
+    others just before its turn."""
+    out = []
+    for i, (name, alt) in enumerate(SLIDES):
+        files = "{u}-1200.jpg 1200w, {u}-2000.jpg 2000w".format(u=up + "images/portfolio-" + name)
+        img = ('<img src="%simages/portfolio-%s-1200.jpg" srcset="%s" sizes="100vw" alt="%s" fetchpriority="high">'
+               % (up, name, files, alt) if i == 0 else
+               '<img data-srcset="%s" sizes="100vw" alt="%s">' % (files, alt))
+        out.append('    <li class="adv-slide adv-slide--%s%s">%s</li>' % (name, " is-on" if i == 0 else "", img))
+    return "\n".join(out)
 
 
 # --- Shell -------------------------------------------------------------------
@@ -441,14 +467,25 @@ def door_page():
                 "door", depth, "door")
     html += menu(depth, "door")
     html += """
-<header class="adv-door" id="top">
-  <p class="opening__mark adv-mark"><a href="{up}">Kriel Ventures <span>Adventure</span></a></p>
-  <h1 class="visually-hidden">Kriel Ventures Adventure: Connect to the Land, or Live Wild</h1>
+<header class="adv-show" id="top">
+  <ul class="adv-slides" id="slides">
+{slides}
+  </ul>
+  <p class="opening__mark adv-mark"><a href="{up}">Kriel Ventures</a></p>
+  <h1 class="adv-show__title">Adventure</h1>
+  <div class="adv-show__bar" id="slide-bar" hidden>
+    <button type="button" id="slide-prev">Previous</button>
+    <button type="button" id="slide-stop">Pause</button>
+    <button type="button" id="slide-next">Next</button>
+  </div>
+</header>
+
+<section class="adv-door" aria-label="Pick a pace: Connect to the Land, or Live Wild">
 
   <a class="adv-door__half adv-door__half--land" href="connect-to-the-land/">
     <img src="{up}images/land-rhino-1200.jpg"
          srcset="{up}images/land-rhino-1200.jpg 1200w, {up}images/land-rhino-2000.jpg 2000w"
-         sizes="(min-width: 900px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async">
+         sizes="(min-width: 900px) 50vw, 100vw" alt="" loading="lazy" decoding="async">
     {topo}
     <span class="adv-door__text">
       <span class="adv-eyebrow">Hiking&nbsp;stories&nbsp;· Long&nbsp;projects&nbsp;· Landscape</span>
@@ -468,7 +505,7 @@ def door_page():
       <span class="adv-door__go">Send it</span>
     </span>
   </a>
-</header>
+</section>
 
 <main id="content">
 <section class="kv-section adv-intro">
@@ -483,11 +520,27 @@ def door_page():
     </div>
   </div>
 </section>
+
+<section class="adv-cars" id="cars">
+  <img src="{up}images/portfolio-pit-1200.jpg"
+       srcset="{up}images/portfolio-pit-1200.jpg 1200w, {up}images/portfolio-pit-2000.jpg 2000w"
+       sizes="(min-width: 900px) 62vw, 100vw" width="2000" height="1500" loading="lazy" decoding="async"
+       alt="A Formula 1 car in the pit lane with its crew kneeling at each wheel">
+  <div class="adv-cars__text">
+    <h2 class="adv-cars__title">Cars</h2>
+    <p class="kv-lede">Race weekends, track days, and the build you've had in the garage for three years.</p>
+    <div class="kv-actions">
+      <a class="kv-btn kv-btn--primary" href="{up}photography/#costs">Price a shoot</a>
+      <a class="kv-btn kv-btn--ghost" href="mailto:josh@kriel.us">Email Josh</a>
+    </div>
+  </div>
+</section>
 </main>
-""".format(up=up, topo=topo())
+""".format(up=up, topo=topo(), slides=slides(up))
     html += contact(depth, None)
     html += """
 <script src="{up}main.js"></script>
+<script src="{up}adventure.js"></script>
 </body>
 </html>
 """.format(up=up)
