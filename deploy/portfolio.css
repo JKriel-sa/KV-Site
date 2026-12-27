@@ -4,7 +4,10 @@
    turns on a garage workbench; pull one out and the disc slides from the
    sleeve and plays.
 
-   Self-contained: this page does not load styles.css. The CSP forbids inline
+   Also dresses the two rooms behind the doors, /portfolio/pro/ and
+   /portfolio/personal/. (The Extreme door opens on /adventure/.)
+
+   Self-contained: these pages do not load styles.css. The CSP forbids inline
    style attributes, so per-record values are set from portfolio.js.
    ========================================================================== */
 
@@ -21,7 +24,6 @@
   --night:  #0E0907;   /* the unlit corners of the shop */
   --walnut: #6B4226;
   --pine:   #B87F49;
-  --green:  #17433B;   /* the painted wall */
   --card:   #F3E9D2;   /* price tags and divider cards */
   --red:    #EE3B24;   /* Kriel Ventures red */
 
@@ -62,7 +64,6 @@ h1, h2, p, ul { margin: 0; }
 ul { list-style: none; padding: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--card); outline-offset: 4px; border-radius: 2px; }
-section:focus { outline: none; }
 
 .skip-link {
   position: fixed; top: 0; left: 0; z-index: 200;
@@ -182,6 +183,7 @@ section:focus { outline: none; }
 
 .sleeve {
   width: var(--s); height: var(--s); left: 0; bottom: 0;
+  --t: calc(var(--s) * 0.075);   /* thickness */
   transform-origin: 0 100%;
   cursor: pointer;
 }
@@ -191,14 +193,31 @@ section:focus { outline: none; }
   position: absolute; top: 3%; right: -11%; width: 94%; height: 94%;
   border-radius: 50%; background: var(--grooves);
 }
-.sleeve img {
+.sleeve__lift { transform-style: preserve-3d; }
+.sleeve__face {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2);
-  outline: 1px solid rgb(243 233 210 / .5); outline-offset: -1px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  outline: 1px solid rgb(243 233 210 / .45); outline-offset: -1px;
 }
-/* Seen from behind, a photograph would read backwards. */
-.sleeve.is-back img { transform: scaleX(-1); }
+.sleeve__face--front { transform: translateZ(calc(var(--t) / 2)); }
+.sleeve__face--rear  { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+/* The card edges: a spine printed in the record's own colour toward the middle
+   of the rack, and the open side the disc comes out of. */
+.sleeve__edge { position: absolute; }
+.sleeve__edge--top {
+  left: 0; top: calc(var(--t) / -2); width: 100%; height: var(--t);
+  background: linear-gradient(#efe4cb 0 26%, #6f5f49 34% 66%, #d9ccb0 74%);
+  transform: rotateX(90deg);
+}
+.sleeve__edge--spine, .sleeve__edge--mouth { top: 0; width: var(--t); height: 100%; }
+.sleeve__edge--spine {
+  left: calc(var(--t) / -2); transform: rotateY(-90deg);
+  background: linear-gradient(var(--card) 0 8%, var(--label) 8% 92%, var(--card) 92%);
+}
+.sleeve__edge--mouth {
+  right: calc(var(--t) / -2); transform: rotateY(90deg);
+  background: linear-gradient(90deg, #efe4cb 0 26%, #1a120c 34% 66%, #d9ccb0 74%);
+}
 
 .shop__foot {
   position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: 1.1rem;
@@ -247,56 +266,17 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
   .shop__stop { font-size: 0.8125rem; padding: 0 0.55rem; }
 }
 
-/* --- The wall: face-out records on ledges --------------------------------- */
-.wall { background: var(--green); padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 6rem); }
-.wall--xtreme { background: #2a2320; }
-.wall__head { display: grid; gap: 0.75rem 3rem; align-items: end; }
-.wall__head p { max-width: 46ch; }
-.wall__head a { text-underline-offset: 0.25em; }
-@media (min-width: 800px) { .wall__head { grid-template-columns: auto minmax(0, 1fr); } .wall__head p { justify-self: end; } }
-.h3 { margin: clamp(2.5rem, 5vw, 4rem) 0 0; font: 400 clamp(1.4rem, 2.6vw, 2.1rem)/1.15 var(--display); letter-spacing: 0.02em; }
-.wall__in { width: min(100% - 2 * var(--edge), 78rem); margin-inline: auto; }
-.wall__list {
-  margin-top: clamp(2rem, 4vw, 3.25rem);
-  display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 2.25rem;
-}
-@media (min-width: 800px) { .wall__list { grid-template-columns: repeat(3, 1fr); row-gap: 3.5rem; } }
-
-/* Each record carries its own length of ledge; neighbours butt together. */
-.lp { position: relative; padding-bottom: 1rem; }
-.lp::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1rem;
-  background: linear-gradient(#d09a60 0 3px, var(--pine) 3px 70%, #7d5029);
-  box-shadow: 0 12px 16px -4px rgb(0 0 0 / .5);
-}
-/* A short last row still gets its whole ledge. */
-@media (max-width: 799px) { .lp:last-child:nth-child(odd)::after { right: -100%; } }
-@media (min-width: 800px) {
-  .lp:last-child:nth-child(3n+1)::after { right: -200%; }
-  .lp:last-child:nth-child(3n+2)::after { right: -100%; }
-}
-.lp__link { display: block; text-decoration: none; }
-.lp__art { display: block; position: relative; width: 78%; margin-inline: auto; }
-.lp__art img { position: relative; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 2px 10px rgb(0 0 0 / .5); }
-.lp__disc {
-  position: absolute; inset: 2%; border-radius: 50%; background: var(--grooves);
-  transition: transform 0.6s var(--ease);
-}
-.lp__link:hover .lp__disc, .lp__link:focus-visible .lp__disc { transform: translateX(20%) rotate(120deg); }
-/* A sleeve still waiting for its photograph. */
-.lp__plain {
-  position: relative; display: grid; place-items: center; aspect-ratio: 1;
-  background: #b98f5f; border-radius: 2px; color: #1c120c;
-  box-shadow: 0 2px 10px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .18);
-}
-.lp__plain span {
-  padding: 0.35em 0.7em 0.2em; background: var(--card); transform: rotate(-2deg);
-  font: 400 clamp(1.25rem, 2.8vw, 2.1rem)/1 var(--hand);
-}
-.lp__link:hover .lp__plain span { background: var(--red); }
+/* --- The hallway: a door for each kind of work ----------------------------- */
+.doors { display: grid; background: #000; }
+.doors a { position: relative; display: block; overflow: hidden; }
+.doors img { width: 100%; height: auto; transition: transform 0.9s var(--ease), filter 0.4s; filter: brightness(.9); }
+.doors a:hover img, .doors a:focus-visible img { transform: scale(1.035); filter: brightness(1.08); }
+.doors a:focus-visible { outline-offset: -8px; outline-width: 4px; }
+@media (min-width: 640px) { .doors { grid-template-columns: repeat(3, 1fr); } }
 
 /* --- The counter ---------------------------------------------------------- */
 .counter {
+  color: var(--card);
   background: linear-gradient(#d09a60 0 5px, var(--walnut) 5px 1.4rem, #3a2114 1.4rem 1.6rem, #2a1810 1.6rem);
   padding: clamp(4rem, 8vw, 6.5rem) 0 2.5rem;
 }
@@ -354,6 +334,72 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
 @media (max-width: 560px) {
     .deck__bar button { flex: 1 1 auto; }
 }
+
+/* ==========================================================================
+   /portfolio/pro/: past the frosted glass. A bright lobby and its directory.
+   ========================================================================== */
+.lobby { background: #e4e9ea; color: #0d1a26; }
+.lobby main :focus-visible, .home main :focus-visible { outline-color: #0d1a26; }
+.lobby .top__mark, .home .top__mark { text-shadow: none; }
+.lobby__glass {
+  position: relative; display: grid; align-items: end; min-height: 74svh;
+  padding: 8rem var(--edge) clamp(2.5rem, 6vh, 4rem);
+  background:                       /* the office, out of focus, behind glass */
+    linear-gradient(180deg, rgb(255 255 255 / .25), rgb(228 233 234 / .55) 80%, #e4e9ea),
+    radial-gradient(28vw 34vh at 80% 24%, #fff, transparent),
+    radial-gradient(24vw 34vh at 46% 20%, #f8ffff, transparent),
+    radial-gradient(13vw 24vh at 68% 78%, #46545e, transparent),
+    radial-gradient(10vw 26vh at 91% 68%, #5d8068, transparent),
+    #b9c6ca;
+}
+.lobby h1 { font: 700 clamp(3rem, 11.5vw, 11rem)/0.95 var(--ui); letter-spacing: -0.045em; margin-left: -0.05em; }
+.lobby__say { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid #0d1a26; }
+.lobby__say p { max-width: 44ch; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.lobby .btn { background: #0d1a26; color: #fff; }
+.lobby .btn:hover { background: #2a5f73; }
+.board { width: min(100% - 2 * var(--edge), 78rem); margin: clamp(2.5rem, 6vw, 5rem) auto clamp(4rem, 9vw, 7rem); }
+.board li { display: grid; gap: 0.35rem 3rem; padding: 1.6rem 0; border-bottom: 1px solid rgb(13 26 38 / .25); }
+.board h2 { font: 700 clamp(1.5rem, 2.6vw, 2.2rem)/1.15 var(--ui); letter-spacing: -0.025em; }
+.board p { max-width: 54ch; }
+.board__note { margin-top: 1.75rem; }
+@media (min-width: 800px) { .board li { grid-template-columns: 1fr 1.4fr; align-items: baseline; } }
+
+/* ==========================================================================
+   /portfolio/personal/: through the wooden door. Framed on the hallway wall.
+   ========================================================================== */
+.home { background: #7d8f7a; color: #1d150e; }
+.home .top__mark { color: #fbf4e4; }
+.home__wall {
+  padding: 8rem var(--edge) clamp(4rem, 9vw, 7rem);
+  background: radial-gradient(90vw 70vh at 50% 0, rgb(255 226 170 / .42), transparent) no-repeat, #7d8f7a;
+}
+.plate {
+  position: relative; width: fit-content; margin-inline: auto;
+  padding: 0.52em 1.35em 0.46em; border-radius: 0.16em; color: #2a1705;
+  background: linear-gradient(168deg, #f3d692, #c9973f 34%, #e6bf6c 52%, #a87527 86%, #d2a24a);
+  box-shadow: inset 0 0 0 0.09em #a87527, inset 0 0 0 0.14em rgb(255 240 200 / .7), 0 0.14em 0.32em rgb(20 14 6 / .55);
+  font: 700 clamp(1.7rem, 5.4vw, 4rem)/1.1 "Cinzel", Georgia, serif; letter-spacing: 0.06em;
+}
+.plate::before, .plate::after {     /* the two screws */
+  content: ""; position: absolute; top: calc(50% - 0.1em); width: 0.2em; height: 0.2em; border-radius: 50%;
+  background: linear-gradient(135deg, #6b4310 45%, #2a1705 45% 55%, #f3d692 55%);
+}
+.plate::before { left: 0.5em; } .plate::after { right: 0.5em; }
+.home__say { max-width: 40ch; margin: 1.75rem auto 0; text-align: center; color: #15110a; font-size: 1.15rem; }
+.home__say a { text-underline-offset: 0.25em; }
+.frames { display: grid; gap: clamp(2rem, 4vw, 3.5rem); justify-items: center; align-items: center; max-width: 84rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; }
+@media (min-width: 800px) { .frames { grid-template-columns: 1fr 1fr 1.65fr; } }
+.hung {
+  display: block; width: 100%; max-width: 30rem; padding: clamp(0.9rem, 1.7vw, 1.6rem);
+  background: #f6f0e2;               /* the mat */
+  border: clamp(10px, 1.1vw, 16px) solid; border-color: #6d3f1f #4b2810 #3b1f0c #5b3318;
+  box-shadow: 0 2px 0 #2b1608, 0 18px 26px -4px rgb(20 26 16 / .6), inset 0 3px 8px rgb(20 14 6 / .45);
+  transition: transform 0.4s var(--ease);
+}
+.hung img { width: 100%; height: auto; box-shadow: 0 0 0 1px rgb(29 21 14 / .35); }
+.hung:hover { transform: rotate(-0.8deg); }
+.frames li { width: 100%; display: grid; justify-items: center; }
+.frames li:last-child .hung { max-width: 44rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
