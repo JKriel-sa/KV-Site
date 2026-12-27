@@ -34,6 +34,11 @@ for page in adventure adventure/connect-to-the-land adventure/live-wild; do
   cp "$page/index.html" "deploy/$page/"
 done
 
+# Portfolio: hand-written, with its own stylesheet and script.
+cp portfolio.css portfolio.js deploy/
+mkdir -p deploy/portfolio
+cp portfolio/index.html deploy/portfolio/
+
 for page in photography videography web-design audio; do
   mkdir -p "deploy/$page"
   cp "$page/index.html" "deploy/$page/"
