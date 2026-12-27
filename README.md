@@ -24,6 +24,10 @@ The site for krielventures.com. Static, no build step beyond copying files.
   `make-portfolio.py`, styled by `portfolio.css`, driven by `portfolio.js` (the
   rack) and `viewer.js` (the full-size viewer). "See what we make" on the home
   page links here.
+- The doors, shop, workbench, camera, headphones, sign, frames and darkroom are
+  Blender renders using photographed CC0 and MIT materials (Poly Haven, ambientCG)
+  that need no on-page credit. `make-sleeves.py` ages the photographs
+  into the album sleeves on the rack.
 - `deploy/` — what Netlify publishes. Generated; never edit by hand.
 
 ## Changing things

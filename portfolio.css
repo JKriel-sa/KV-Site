@@ -35,17 +35,12 @@
   --ease: cubic-bezier(0.22, 0.68, 0.24, 1);
 }
 
-/* A pressed record: label, dead wax, then grooves. Declared on the discs rather
-   than :root so each one picks up its own record's --label. */
-.menu-btn, .disc--platter, .sleeve__disc, .lp__disc, .vinyl {
-  --grooves:
-    radial-gradient(circle closest-side,
-      #0E0907 0 4%, var(--label, var(--red)) 4.6% 33%, #1b1816 34% 38%, transparent 38.5%),
-    conic-gradient(from 20deg,
-      transparent 0 8%, rgb(255 255 255 / .20) 13%, transparent 19% 50%,
-      rgb(255 255 255 / .16) 63%, transparent 70%),
-    repeating-radial-gradient(circle closest-side,
-      #161312 0 1.1%, #282321 1.5% 1.9%, #161312 2.3%);
+/* A pressed record. vinyl.webp has a clear centre, so each disc's own --label
+   colour shows through; vinyl-light.webp is the light on the grooves, kept
+   apart because it stays still while a record turns. */
+.menu-btn, .platter__record, .sleeve__disc, .lp__disc, .vinyl {
+  --pressing: url("images/vinyl.webp") 50% / 100% 100% no-repeat,
+    radial-gradient(circle closest-side, var(--label, var(--red)) 34%, transparent 34.5%);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -90,10 +85,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The menu button is a 45 with two bars for a label. */
 .menu-btn {
+  --label: #c8301d;
   position: fixed; z-index: 120; top: 0.95rem; right: var(--edge);
   width: 56px; height: 56px; padding: 0;
   border: 0; border-radius: 50%;
-  background: var(--grooves);
+  background: var(--pressing);
   box-shadow: 0 3px 12px rgb(0 0 0 / .55), 0 0 0 1px rgb(243 233 210 / .3);
   transition: transform 0.5s var(--ease);
 }
@@ -115,12 +111,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu ul { display: grid; gap: 5px; justify-items: end; }
 .menu a {
   display: flex; align-items: center; min-height: 46px; padding: 0 1.15rem;
-  background: var(--card); color: #1c120c;
+  background: var(--card) url("images/paper.jpg"); color: #1c120c;
   border-radius: 9px 9px 2px 2px;
   font: 400 1.55rem/1 var(--hand); text-decoration: none;
   box-shadow: 0 3px 8px rgb(0 0 0 / .45);
 }
-.menu a:hover, .menu a[aria-current] { background: var(--red); color: #1c0602; }
+.menu a:hover, .menu a[aria-current] { background: var(--red) none; color: #1c0602; }
 
 /* --- The shop floor ------------------------------------------------------- */
 .shop {
@@ -132,21 +128,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   object-fit: cover; object-position: 50% 100%;
 }
 
-/* An enamel sign hung on two wires. */
+/* An enamel sign on two chains. The picture is 5.4 units wide and the plate is
+   the bottom of it, with the chains running up out of frame. */
 .sign {
   position: absolute; z-index: 1; left: 50%; top: clamp(4.9rem, 9.5vh, 6.5rem);
   transform: translateX(-50%);
-  padding: 0.5em 0.9em 0.46em; white-space: nowrap;
-  background: var(--card); color: #1c120c;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 6px var(--red), 0 10px 26px rgb(0 0 0 / .6);
+  display: grid; place-items: center; width: 10.4em; height: 1.96em;
+  white-space: nowrap; color: #231711;
   font: 400 clamp(1.35rem, 2.9vw, 2.5rem)/1 var(--display);
+  text-shadow: 0 1px 0 rgb(255 250 235 / .35);
 }
-.sign::before, .sign::after {
-  content: ""; position: absolute; bottom: 100%; width: 2px; height: 30vh; background: #a58f6d;
+.sign::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: -0.02em; aspect-ratio: 1300 / 812;
+  background: url("images/portfolio-sign.webp") 50% 100% / 100% 100% no-repeat;
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / .6));
 }
-.sign::before { left: 12%; }
-.sign::after  { right: 12%; }
 
 .stage {
   position: absolute; inset: 0;
@@ -156,6 +152,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   user-select: none; -webkit-user-select: none;
 }
 .stage.is-dragging { cursor: grabbing; }
+
+/* The lens: corners fall off a little, as they do wide open. */
+.shop::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 75% 80% at 50% 46%, transparent 55%, rgb(8 4 2 / .5));
+}
 
 /* --tilt, --r (rack radius), --in (inner radius) and --s (sleeve size) are set
    by portfolio.js from the size of the window. */
@@ -170,9 +172,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .disc--shadow { --d: calc(var(--r) * 1.16); background: radial-gradient(closest-side, rgb(0 0 0 / .8) 80%, transparent); }
-.disc--ply { --d: calc(var(--r) * 1.02); background: #1d1b1a; }
-.disc--ply:nth-child(even) { background: #6d6a66; }
-.disc--platter { --d: calc(var(--r) * 1.0); background: var(--grooves); }
+.disc--ply {
+  --d: calc(var(--r) * 1.02);
+  background: conic-gradient(from 200deg, #17120f, #4e463f 9%, #b3a698 15%, #51483f 21%, #1b1613 34% 52%, #6b6158 63%, #8d8276 67%, #3a332d 74%, #17120f 88%);
+}
+.disc--ply:nth-child(even) { filter: brightness(.45); }
+.disc--platter { --d: calc(var(--r) * 1.0); }
+.platter__record, .platter__light { position: absolute; inset: 0; border-radius: 50%; }
+.platter__record { background: var(--pressing); --label: #a3271a; }
+/* Shade where the sleeves meet the platter, and the shop lights on the grooves. */
+.platter__light {
+  background:
+    radial-gradient(closest-side, transparent 40%, rgb(0 0 0 / .62) 52% 86%, transparent 97%),
+    url("images/vinyl-light.webp") 50% / 100% 100%;
+}
 
 .bench {
   position: absolute; left: calc(var(--r) * -1.4); width: calc(var(--r) * 2.8);
@@ -191,13 +204,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sleeve.is-up .sleeve__lift { transform: translateY(-16%); }
 .sleeve__disc {
   position: absolute; top: 3%; right: -11%; width: 94%; height: 94%;
-  border-radius: 50%; background: var(--grooves);
+  border-radius: 50%; background: var(--pressing);
 }
 .sleeve__lift { transform-style: preserve-3d; }
 .sleeve__face {
   position: absolute; inset: 0; width: 100%; height: 100%;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  outline: 1px solid rgb(243 233 210 / .45); outline-offset: -1px;
 }
 .sleeve__face--front { transform: translateZ(calc(var(--t) / 2)); }
 .sleeve__face--rear  { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
@@ -206,17 +218,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sleeve__edge { position: absolute; }
 .sleeve__edge--top {
   left: 0; top: calc(var(--t) / -2); width: 100%; height: var(--t);
-  background: linear-gradient(#efe4cb 0 26%, #6f5f49 34% 66%, #d9ccb0 74%);
+  background: linear-gradient(#b9ab92, #d3c6ad 14% 24%, #4a3b2c 33%, #241a12 42% 58%, #4a3b2c 67%, #c9bca3 76% 88%, #a3957d);
   transform: rotateX(90deg);
 }
 .sleeve__edge--spine, .sleeve__edge--mouth { top: 0; width: var(--t); height: 100%; }
 .sleeve__edge--spine {
   left: calc(var(--t) / -2); transform: rotateY(-90deg);
-  background: linear-gradient(var(--card) 0 8%, var(--label) 8% 92%, var(--card) 92%);
+  background:
+    linear-gradient(90deg, rgb(255 250 235 / .30), transparent 14% 60%, rgb(0 0 0 / .42)),
+    linear-gradient(#cfc2a8 0 7%, rgb(52 36 24 / .46) 7%, rgb(74 56 40 / .26) 40% 70%, rgb(40 26 16 / .55) 93%, #b5a78d 93%), var(--label);
 }
 .sleeve__edge--mouth {
   right: calc(var(--t) / -2); transform: rotateY(90deg);
-  background: linear-gradient(90deg, #efe4cb 0 26%, #1a120c 34% 66%, #d9ccb0 74%);
+  background: linear-gradient(90deg, #b9ab92, #cdbfa6 14% 24%, #33271c 33%, #0d0806 42% 58%, #33271c 67%, #c2b59c 76% 88%, #a3957d);
 }
 
 .shop__foot {
@@ -226,13 +240,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tag {
   display: inline-flex; align-items: center; padding: 0.1em 0.7em 0;
-  background: var(--card); color: #1c120c; border-radius: 3px;
+  background: var(--card) url("images/paper.jpg"); color: #1c120c; border-radius: 3px;
   font: 400 1.5rem/1.3 var(--hand); text-decoration: none;
-  box-shadow: 0 2px 6px rgb(0 0 0 / .5);
+  box-shadow: 0 1px 1px rgb(0 0 0 / .5), 0 5px 9px rgb(0 0 0 / .45), inset 0 0 14px rgb(120 84 40 / .28);
 }
 .genres { display: flex; gap: 0.5rem; pointer-events: auto; }
 .genres .tag { min-height: 46px; padding-inline: 0.85em; border-radius: 9px 9px 2px 2px; }
-.genres .tag:hover, .hook:hover .tag { background: var(--red); color: #1c0602; }
+.genres .tag:hover, .hook:hover .tag { background: var(--red) none; color: #1c0602; }
 
 /* --- Hung on the wall: the way through to photography and to audio -------- */
 .hook {
@@ -277,7 +291,9 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
 /* --- The counter ---------------------------------------------------------- */
 .counter {
   color: var(--card);
-  background: linear-gradient(#d09a60 0 5px, var(--walnut) 5px 1.4rem, #3a2114 1.4rem 1.6rem, #2a1810 1.6rem);
+  background:
+    linear-gradient(rgb(255 226 180 / .38) 0 2px, transparent 5px 2.1rem, rgb(0 0 0 / .75) 2.7rem, transparent 4.6rem),
+    url("images/plank.jpg") 0 0 / auto 2.7rem repeat-x, #2a1810;
   padding: clamp(4rem, 8vw, 6.5rem) 0 2.5rem;
 }
 .counter__in {
@@ -315,7 +331,8 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
   left: var(--dx); top: var(--dy); width: var(--dd); height: var(--dd);
   transform: translate(var(--ox), var(--oy));
 }
-.vinyl { width: 100%; height: 100%; border-radius: 50%; background: var(--grooves); }
+.vinyl { width: 100%; height: 100%; border-radius: 50%; background: var(--pressing); }
+.deck__disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url("images/vinyl-light.webp") 50% / 100% 100%; }
 .deck.is-out .deck__disc { transform: none; transition: transform 0.9s 0.15s var(--ease); }
 .deck.is-out .vinyl { animation: play 1.8s linear infinite; } /* 33 1/3 rpm */
 @keyframes play { to { transform: rotate(1turn); } }
@@ -344,13 +361,9 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
 .lobby__glass {
   position: relative; display: grid; align-items: end; min-height: 74svh;
   padding: 8rem var(--edge) clamp(2.5rem, 6vh, 4rem);
-  background:                       /* the office, out of focus, behind glass */
-    linear-gradient(180deg, rgb(255 255 255 / .25), rgb(228 233 234 / .55) 80%, #e4e9ea),
-    radial-gradient(28vw 34vh at 80% 24%, #fff, transparent),
-    radial-gradient(24vw 34vh at 46% 20%, #f8ffff, transparent),
-    radial-gradient(13vw 24vh at 68% 78%, #46545e, transparent),
-    radial-gradient(10vw 26vh at 91% 68%, #5d8068, transparent),
-    #b9c6ca;
+  background:                       /* the office, through the frosted glass */
+    linear-gradient(180deg, rgb(228 233 234 / .35), rgb(228 233 234 / .30) 35%, rgb(228 233 234 / .74) 66%, #e4e9ea),
+    url("images/portfolio-lobby.jpg") 50% 80% / cover, #b9c6ca;
 }
 .lobby h1 { font: 700 clamp(3rem, 11.5vw, 11rem)/0.95 var(--ui); letter-spacing: -0.045em; margin-left: -0.05em; }
 .lobby__say { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid #0d1a26; }
@@ -371,32 +384,30 @@ body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
 .home .top__mark { color: #fbf4e4; }
 .home__wall {
   padding: 8rem var(--edge) clamp(4rem, 9vw, 7rem);
-  background: radial-gradient(90vw 70vh at 50% 0, rgb(255 226 170 / .42), transparent) no-repeat, #7d8f7a;
+  background: radial-gradient(90vw 70vh at 50% 0, rgb(255 222 165 / .46), transparent) no-repeat,
+    linear-gradient(transparent 55%, rgb(24 30 20 / .35)), url("images/wall-sage.jpg") 0 0 / 700px, #7d8f7a;
 }
 .plate {
-  position: relative; width: fit-content; margin-inline: auto;
-  padding: 0.52em 1.35em 0.46em; border-radius: 0.16em; color: #2a1705;
-  background: linear-gradient(168deg, #f3d692, #c9973f 34%, #e6bf6c 52%, #a87527 86%, #d2a24a);
-  box-shadow: inset 0 0 0 0.09em #a87527, inset 0 0 0 0.14em rgb(255 240 200 / .7), 0 0.14em 0.32em rgb(20 14 6 / .55);
+  display: grid; place-items: center; width: min(100%, 8.4em); aspect-ratio: 1200 / 330; margin-inline: auto;
+  color: #241404; background: url("images/portfolio-plate.webp") 50% / 100% 100% no-repeat;
+  filter: drop-shadow(0 7px 7px rgb(20 14 6 / .55));
   font: 700 clamp(1.7rem, 5.4vw, 4rem)/1.1 "Cinzel", Georgia, serif; letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 rgb(255 236 190 / .55), 0 -1px 0 rgb(0 0 0 / .4);
 }
-.plate::before, .plate::after {     /* the two screws */
-  content: ""; position: absolute; top: calc(50% - 0.1em); width: 0.2em; height: 0.2em; border-radius: 50%;
-  background: linear-gradient(135deg, #6b4310 45%, #2a1705 45% 55%, #f3d692 55%);
-}
-.plate::before { left: 0.5em; } .plate::after { right: 0.5em; }
 .home__say { max-width: 40ch; margin: 1.75rem auto 0; text-align: center; color: #15110a; font-size: 1.15rem; }
 .home__say a { text-underline-offset: 0.25em; }
 .frames { display: grid; gap: clamp(2rem, 4vw, 3.5rem); justify-items: center; align-items: center; max-width: 84rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; }
 @media (min-width: 800px) { .frames { grid-template-columns: 1fr 1fr 1.65fr; } }
 .hung {
   display: block; width: 100%; max-width: 30rem; padding: clamp(0.9rem, 1.7vw, 1.6rem);
-  background: #f6f0e2;               /* the mat */
-  border: clamp(10px, 1.1vw, 16px) solid; border-color: #6d3f1f #4b2810 #3b1f0c #5b3318;
-  box-shadow: 0 2px 0 #2b1608, 0 18px 26px -4px rgb(20 26 16 / .6), inset 0 3px 8px rgb(20 14 6 / .45);
+  background: #f3ecdd url("images/paper.jpg");   /* the mat */
+  background-blend-mode: screen;
+  border: clamp(18px, 2vw, 30px) solid #4a2411;
+  border-image: url("images/portfolio-frame.webp") 92 / 1 stretch;
+  box-shadow: 0 3px 5px rgb(20 26 16 / .55), 0 26px 30px -6px rgb(20 26 16 / .62), inset 0 5px 9px rgb(20 14 6 / .5);
   transition: transform 0.4s var(--ease);
 }
-.hung img { width: 100%; height: auto; box-shadow: 0 0 0 1px rgb(29 21 14 / .35); }
+.hung img { width: 100%; height: auto; box-shadow: 0 0 0 3px #fbf7ee, 0 0 0 4px rgb(60 48 34 / .5), 0 -2px 4px 3px rgb(40 30 18 / .35); }
 .hung:hover { transform: rotate(-0.8deg); }
 .frames li { width: 100%; display: grid; justify-items: center; }
 .frames li:last-child .hung { max-width: 44rem; }

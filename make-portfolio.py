@@ -9,7 +9,8 @@
 The Extreme door opens on /adventure/, which make-adventure.py writes.
 
 To add a photograph, save images/portfolio-<name>-sleeve.jpg (640 square),
--1200.jpg and -2000.jpg (longest side, EXIF stripped) and add a line to PHOTOS.
+-1200.jpg and -2000.jpg (longest side, EXIF stripped), run make-sleeves.py, and
+add a line to PHOTOS.
 Every photograph goes on the rack; a "personal" one is also framed.
 """
 
@@ -141,7 +142,7 @@ def head(depth, title, meta, og, body="", color="#0E0907", fonts="", skip="doors
 
 def shop():
     up = "../"
-    rack = [{"art": up + "images/portfolio-%s-sleeve.jpg" % n,
+    rack = [{"art": up + "images/portfolio-%s-lp.jpg" % n,
              "small": up + "images/portfolio-%s-1200.jpg" % n,
              "full": up + "images/portfolio-%s-2000.jpg" % n,
              "w": w, "h": h, "label": c, "alt": alt}

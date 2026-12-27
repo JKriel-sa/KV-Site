@@ -27,8 +27,12 @@
   var PLIES = 4;                        /* stacked discs: the rack's metal base */
   var plies = [el('disc disc--shadow', rack)];
   for (var p = 0; p < PLIES; p++) plies.push(el('disc disc--ply', rack));
+  /* One flat layer: the record turns inside it and the light on it does not. As
+     separate layers in the 3D scene they cost four fifths of the frame rate. */
+  var platter = el('disc disc--platter', rack);
+  var record = el('platter__record', platter);
+  el('platter__light', platter);
   var turn = el('rack__turn', rack);
-  var platter = el('disc disc--platter', turn);
 
   /* Whole sets only, so the same picture never sits next to itself. */
   var COUNT = records.length * Math.max(1, Math.round(36 / records.length));
@@ -40,6 +44,7 @@
     node.dataset.i = i % records.length;
     node.style.setProperty('--label', rec.label);
     var lift = el('sleeve__lift', node);
+    node.faces = [];
     el('sleeve__disc', lift);
     /* A sleeve is a thin box: the photograph on both faces, card on the edges. */
     ['front', 'rear'].forEach(function (side) {
@@ -47,6 +52,7 @@
       pic.className = 'sleeve__face sleeve__face--' + side;
       pic.src = rec.art; pic.alt = ''; pic.draggable = false;
       lift.appendChild(pic);
+      node.faces.push(pic);
     });
     ['top', 'spine', 'mouth'].forEach(function (edge) {
       el('sleeve__edge sleeve__edge--' + edge, lift);
@@ -76,7 +82,7 @@
     });
     benchTop.style.transform = 'translateY(' + deck + 'px) rotateX(90deg)';
     benchFront.style.transform = 'translateY(' + (deck - r * 0.25) + 'px) translateZ(' + r * 1.18 + 'px)';
-    platter.style.transform = 'translateY(-1px) rotateX(90deg)';
+    platter.style.transform = 'translateY(1px) rotateX(90deg)';
     draw(true);
   }
 
@@ -88,10 +94,26 @@
 
   function draw(place) {
     turn.style.transform = 'rotateY(' + angle + 'deg)';
+    record.style.transform = 'rotate(' + -angle + 'deg)';
     var e = 1 - Math.pow(1 - fan, 3);
     for (var k = 0; k < COUNT; k++) {
       var a = k * STEP * e, node = sleeves[k];
       if (place) node.style.transform = 'rotateY(' + a + 'deg) translateX(' + inner + 'px)';
+      shade(node, a + angle);
+    }
+  }
+
+  /* The lamps are up and to the left, so a sleeve brightens as it swings to face
+     them and falls into shade as it turns away. Rounded to steps the eye can't
+     see, so most frames change nothing. */
+  function shade(node, yaw) {
+    var facing = Math.cos((yaw + 32) * Math.PI / 180);
+    for (var f = 0; f < 2; f++) {
+      var lit = Math.round((0.40 + 0.66 * Math.max(0, f ? -facing : facing)) * 40) / 40;
+      if (node.faces[f].lit !== lit) {
+        node.faces[f].lit = lit;
+        node.faces[f].style.filter = 'brightness(' + lit + ')';
+      }
     }
   }
 
