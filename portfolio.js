@@ -1,15 +1,14 @@
 /* The record rack on /portfolio/.
-   Everything is read from the list in the page (#records): to add a
-   photograph, add an <li> there and the rack picks it up. */
+   Everything is read from the genre lists in the page: to add a photograph,
+   add an <li> there and the rack picks it up. */
 (function () {
   'use strict';
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('#records .lp__link'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.lp__link[data-w]'));
   var stage = document.getElementById('stage');
   if (!links.length || !stage) return;
 
   var shop = document.getElementById('shop');
-  var now  = document.getElementById('now').firstElementChild;
   var stop = document.getElementById('stop');
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -19,8 +18,7 @@
     return {
       full: a.getAttribute('href'), small: a.dataset.small,
       w: +a.dataset.w, h: +a.dataset.h, label: a.dataset.label,
-      art: img.getAttribute('src'), alt: img.alt,
-      title: a.querySelector('.lp__tag').textContent
+      art: img.getAttribute('src'), alt: img.alt
     };
   });
 
@@ -33,10 +31,11 @@
   }
 
   var rack = el('rack', stage);
-  var PLIES = 12;                       /* stacked discs: the table's thickness */
+  var benchFront = el('bench bench--front', rack);
+  var benchTop = el('bench bench--top', rack);
+  var PLIES = 4;                        /* stacked discs: the rack's metal base */
   var plies = [el('disc disc--shadow', rack)];
   for (var p = 0; p < PLIES; p++) plies.push(el('disc disc--ply', rack));
-  plies.push(el('disc disc--top', rack));
   var turn = el('rack__turn', rack);
   var platter = el('disc disc--platter', turn);
 
@@ -62,7 +61,7 @@
   function measure() {
     var W = shop.clientWidth, H = shop.clientHeight;
     var narrow = W < 700;
-    var r = narrow ? Math.min(W * 0.46, H * 0.34) : Math.min(W * 0.36, H * 0.515);
+    var r = narrow ? Math.min(W * 0.46, H * 0.34) : Math.min(W * 0.32, H * 0.47);
     var tilt = narrow ? 30 : 23;
     var s = r * 0.46;
     inner = r * 0.47;
@@ -70,13 +69,15 @@
     rack.style.setProperty('--tilt', -tilt + 'deg');
     rack.style.setProperty('--r', r + 'px');
     rack.style.setProperty('--s', s + 'px');
-    rack.style.setProperty('--cy', narrow ? '57%' : '61%');
-    var ply = r * 0.012;
-    plies.forEach(function (d, k) {
-      /* k = 0 is the shadow on the floor, the last is the table top */
-      var y = k === 0 ? ply * (PLIES + 14) : ply * (PLIES + 1 - k);
-      d.style.transform = 'translateY(' + y + 'px) rotateX(90deg)';
+    rack.style.setProperty('--cy', narrow ? '57%' : '56.5%');
+    /* The bench is two flat pictures: 2.8 x 2.36 radii of planks seen from
+       above, and the front seen square on, standing at the near edge. */
+    var ply = r * 0.014, deck = ply * (PLIES + 1);
+    plies.forEach(function (d, k) {     /* k = 0 is the shadow on the planks */
+      d.style.transform = 'translateY(' + (k === 0 ? deck - 1 : ply * k) + 'px) rotateX(90deg)';
     });
+    benchTop.style.transform = 'translateY(' + deck + 'px) rotateX(90deg)';
+    benchFront.style.transform = 'translateY(' + (deck - r * 0.25) + 'px) translateZ(' + r * 1.18 + 'px)';
     platter.style.transform = 'translateY(-1px) rotateX(90deg)';
     draw(true);
   }
@@ -137,13 +138,11 @@
   setStopped(stopped);
 
   /* --- Hover, drag, pull --------------------------------------------------- */
-  var hint = now.textContent;
   function setHot(n) {
     if (n === hot) return;
     if (hot) hot.classList.remove('is-up');
     hot = n;
     if (n) n.classList.add('is-up');
-    now.textContent = n ? records[n.dataset.i].title : hint;
     nudge();
   }
   function sleeveAt(e) {
@@ -192,7 +191,6 @@
   var deck = document.getElementById('deck');
   var pull = document.getElementById('pull');
   var big  = document.getElementById('deck-img');
-  var name = document.getElementById('deck-title');
   var at = 0;
 
   function fit() {
@@ -229,11 +227,11 @@
     var rec = records[at];
     deck.classList.remove('is-out');
     pull.style.setProperty('--label', rec.label);
-    name.textContent = rec.title;
     big.removeAttribute('srcset');
     big.alt = rec.alt;
     fit();
-    big.srcset = rec.small + ' 1200w, ' + rec.full + ' 2000w';
+    /* The small file is 1200 on its longest side. */
+    big.srcset = rec.small + ' ' + Math.round(1200 * rec.w / Math.max(rec.w, rec.h)) + 'w, ' + rec.full + ' ' + rec.w + 'w';
     big.src = rec.small;
     void deck.offsetWidth;              /* restart the slide from in the sleeve */
     deck.classList.add('is-out');

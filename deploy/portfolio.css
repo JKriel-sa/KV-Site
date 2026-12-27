@@ -1,7 +1,8 @@
 /* ==========================================================================
    Kriel Ventures: portfolio
    A record shop. Photographs are album sleeves standing in a round rack that
-   turns; pull one out and the disc slides from the sleeve and plays.
+   turns on a garage workbench; pull one out and the disc slides from the
+   sleeve and plays.
 
    Self-contained: this page does not load styles.css. The CSP forbids inline
    style attributes, so per-record values are set from portfolio.js.
@@ -61,7 +62,7 @@ h1, h2, p, ul { margin: 0; }
 ul { list-style: none; padding: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--card); outline-offset: 4px; border-radius: 2px; }
-#wall:focus { outline: none; }
+section:focus { outline: none; }
 
 .skip-link {
   position: fixed; top: 0; left: 0; z-index: 200;
@@ -167,11 +168,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   left: calc(var(--d) * -1); top: calc(var(--d) * -1);
   pointer-events: none;
 }
-.disc--shadow { --d: calc(var(--r) * 1.32); background: radial-gradient(closest-side, rgb(0 0 0 / .85) 62%, transparent); }
-.disc--ply { --d: calc(var(--r) * 1.07); background: #5a351d; }
-.disc--ply:nth-child(3n) { background: #744827; }
-.disc--top { --d: calc(var(--r) * 1.07); background: radial-gradient(closest-side, #a16b3a 94%, #d09a60 97%, #a06a39); }
+.disc--shadow { --d: calc(var(--r) * 1.16); background: radial-gradient(closest-side, rgb(0 0 0 / .8) 80%, transparent); }
+.disc--ply { --d: calc(var(--r) * 1.02); background: #1d1b1a; }
+.disc--ply:nth-child(even) { background: #6d6a66; }
 .disc--platter { --d: calc(var(--r) * 1.0); background: var(--grooves); }
+
+.bench {
+  position: absolute; left: calc(var(--r) * -1.4); width: calc(var(--r) * 2.8);
+  background-size: 100% 100%; pointer-events: none;
+}
+.bench--top { top: calc(var(--r) * -1.18); height: calc(var(--r) * 2.36); background-image: url("images/portfolio-bench-top.jpg"); }
+.bench--front { top: 0; height: calc(var(--r) * 1.45); background-image: url("images/portfolio-bench-front.webp"); }
 
 .sleeve {
   width: var(--s); height: var(--s); left: 0; bottom: 0;
@@ -198,12 +205,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   pointer-events: none;
 }
-.shop__now span, .lp__tag {
-  display: inline-block; padding: 0.3em 0.75em 0.24em;
+.tag {
+  display: inline-flex; align-items: center; padding: 0.1em 0.7em 0;
   background: var(--card); color: #1c120c; border-radius: 3px;
-  font: 400 1.5rem/1.05 var(--hand);
+  font: 400 1.5rem/1.3 var(--hand); text-decoration: none;
   box-shadow: 0 2px 6px rgb(0 0 0 / .5);
 }
+.genres { display: flex; gap: 0.5rem; pointer-events: auto; }
+.genres .tag { min-height: 46px; padding-inline: 0.85em; border-radius: 9px 9px 2px 2px; }
+.genres .tag:hover, .hook:hover .tag { background: var(--red); color: #1c0602; }
+
+/* --- Hung on the wall: the way through to photography and to audio -------- */
+.hook {
+  position: absolute; z-index: 2; top: clamp(5.4rem, 12vh, 7.5rem);
+  width: clamp(92px, min(17vw, 31vh), 290px);
+  text-align: center; text-decoration: none;
+  filter: drop-shadow(10px 14px 9px rgb(0 0 0 / .6));
+  /* only the picture and the tag take clicks, not the empty corners */
+  pointer-events: none;
+}
+.hook img, .hook .tag { pointer-events: auto; }
+.hook--camera { left: calc(var(--edge) - 0.4rem); }
+.hook--phones { right: calc(var(--edge) - 0.4rem); }
+.hook img { width: 100%; height: auto; transform-origin: 50% 9%; }
+.hook .tag { margin-top: 0.35rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+@media (max-width: 560px) { .hook { top: 8.3rem; } }
+.hook:hover img, .hook:focus-visible img { animation: sway 1.6s var(--ease); }
+@keyframes sway { 20% { transform: rotate(3deg); } 45% { transform: rotate(-2.2deg); } 70% { transform: rotate(1.1deg); } }
+
 .shop__stop {
   pointer-events: auto; min-height: 44px; padding: 0 0.9rem;
   background: rgb(14 9 7 / .82); border: 1px solid rgb(243 233 210 / .5); border-radius: 3px;
@@ -211,14 +240,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .shop__stop:hover { background: var(--card); color: #1c120c; }
 html:not(.js) .shop__foot { display: none; }
-body:has(.deck[open]) .shop__foot { visibility: hidden; }
+body:has(.deck[open]) :is(.shop__foot, .hook) { visibility: hidden; }
 @media (max-width: 560px) {
-  .shop__now span { font-size: 1.2rem; white-space: nowrap; padding-inline: 0.55em; }
-  .shop__stop { font-size: 0.875rem; padding: 0 0.7rem; }
+  .genres { gap: 0.3rem; }
+  .genres .tag { font-size: 1.25rem; padding-inline: 0.5em; }
+  .shop__stop { font-size: 0.8125rem; padding: 0 0.55rem; }
 }
 
 /* --- The wall: face-out records on ledges --------------------------------- */
 .wall { background: var(--green); padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 6rem); }
+.wall--xtreme { background: #2a2320; }
+.wall__head { display: grid; gap: 0.75rem 3rem; align-items: end; }
+.wall__head p { max-width: 46ch; }
+.wall__head a { text-underline-offset: 0.25em; }
+@media (min-width: 800px) { .wall__head { grid-template-columns: auto minmax(0, 1fr); } .wall__head p { justify-self: end; } }
+.h3 { margin: clamp(2.5rem, 5vw, 4rem) 0 0; font: 400 clamp(1.4rem, 2.6vw, 2.1rem)/1.15 var(--display); letter-spacing: 0.02em; }
 .wall__in { width: min(100% - 2 * var(--edge), 78rem); margin-inline: auto; }
 .wall__list {
   margin-top: clamp(2rem, 4vw, 3.25rem);
@@ -227,13 +263,18 @@ body:has(.deck[open]) .shop__foot { visibility: hidden; }
 @media (min-width: 800px) { .wall__list { grid-template-columns: repeat(3, 1fr); row-gap: 3.5rem; } }
 
 /* Each record carries its own length of ledge; neighbours butt together. */
-.lp { position: relative; padding-bottom: 3.6rem; }
+.lp { position: relative; padding-bottom: 1rem; }
 .lp::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 2.6rem; height: 1rem;
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1rem;
   background: linear-gradient(#d09a60 0 3px, var(--pine) 3px 70%, #7d5029);
   box-shadow: 0 12px 16px -4px rgb(0 0 0 / .5);
 }
+/* A short last row still gets its whole ledge. */
 @media (max-width: 799px) { .lp:last-child:nth-child(odd)::after { right: -100%; } }
+@media (min-width: 800px) {
+  .lp:last-child:nth-child(3n+1)::after { right: -200%; }
+  .lp:last-child:nth-child(3n+2)::after { right: -100%; }
+}
 .lp__link { display: block; text-decoration: none; }
 .lp__art { display: block; position: relative; width: 78%; margin-inline: auto; }
 .lp__art img { position: relative; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 2px 10px rgb(0 0 0 / .5); }
@@ -242,8 +283,17 @@ body:has(.deck[open]) .shop__foot { visibility: hidden; }
   transition: transform 0.6s var(--ease);
 }
 .lp__link:hover .lp__disc, .lp__link:focus-visible .lp__disc { transform: translateX(20%) rotate(120deg); }
-.lp__tag { position: absolute; z-index: 1; left: 11%; bottom: 0.65rem; font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
-.lp__link:hover .lp__tag { background: var(--red); }
+/* A sleeve still waiting for its photograph. */
+.lp__plain {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1;
+  background: #b98f5f; border-radius: 2px; color: #1c120c;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .18);
+}
+.lp__plain span {
+  padding: 0.35em 0.7em 0.2em; background: var(--card); transform: rotate(-2deg);
+  font: 400 clamp(1.25rem, 2.8vw, 2.1rem)/1 var(--hand);
+}
+.lp__link:hover .lp__plain span { background: var(--red); }
 
 /* --- The counter ---------------------------------------------------------- */
 .counter {
@@ -291,10 +341,9 @@ body:has(.deck[open]) .shop__foot { visibility: hidden; }
 @keyframes play { to { transform: rotate(1turn); } }
 
 .deck__bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem;
   padding: 0.9rem var(--edge) 1.1rem;
 }
-.deck__title { flex: 1 1 auto; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--hand); }
 .deck__bar button {
   min-height: 46px; padding: 0 1rem;
   background: none; border: 1px solid rgb(243 233 210 / .5); border-radius: 3px;
@@ -303,8 +352,7 @@ body:has(.deck[open]) .shop__foot { visibility: hidden; }
 #shut { background: var(--card); color: #1c120c; border-color: var(--card); }
 #shut:hover { background: var(--red); border-color: var(--red); }
 @media (max-width: 560px) {
-  .deck__title { flex-basis: 100%; }
-  .deck__bar button { flex: 1 1 auto; }
+    .deck__bar button { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

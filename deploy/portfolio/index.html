@@ -26,7 +26,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#wall">Skip to the photographs</a>
+<a class="skip-link" href="#pro">Skip to the photographs</a>
 
 <header class="top">
   <a class="top__mark" href="../">Kriel Ventures</a>
@@ -57,55 +57,80 @@
 
   <h1 class="sign">What we make</h1>
 
-  <!-- portfolio.js fills the rack from the list below, so a photograph is
-       added in one place. Mouse and touch only: the list is the keyboard and
+  <!-- portfolio.js fills the rack from the lists below, so a photograph is
+       added in one place. Mouse and touch only: the lists are the keyboard and
        screen reader route to the same pictures. -->
   <div class="stage" id="stage" aria-hidden="true"></div>
 
+  <a class="hook hook--camera" href="../photography/">
+    <img src="../images/portfolio-camera.webp" width="760" height="1240" alt="" draggable="false">
+    <span class="tag">Photography</span>
+  </a>
+  <a class="hook hook--phones" href="../audio/">
+    <img src="../images/portfolio-headphones.webp" width="760" height="1240" alt="" draggable="false">
+    <span class="tag">Audio</span>
+  </a>
+
   <div class="shop__foot">
-    <p class="shop__now" id="now" aria-hidden="true"><span>Spin the rack, pull one out</span></p>
+    <nav class="genres" aria-label="Genres">
+      <a class="tag" href="#pro">Pro</a>
+      <a class="tag" href="#xtreme">Xtreme</a>
+      <a class="tag" href="#personal">Personal</a>
+    </nav>
     <button class="shop__stop" id="stop" type="button" hidden>Stop the rack</button>
   </div>
 </section>
 
-<section class="wall" id="wall" tabindex="-1">
+<!-- One section per genre. The rack fills itself from every photograph in
+     these lists, in order. -->
+<section class="wall" id="pro" tabindex="-1">
   <div class="wall__in">
-    <h2 class="h2">On the wall</h2>
-    <ul class="wall__list" id="records">
+    <div class="wall__head">
+      <h2 class="h2">Pro</h2>
+      <p>Headshots, menus and team photos for businesses. These sleeves are waiting for their pictures. <a href="../photography/#costs">Price a shoot</a></p>
+    </div>
+    <ul class="wall__list">
+      <li class="lp lp--blank">
+        <a class="lp__link" href="../photography/#costs">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <span class="lp__plain"><span>Headshots</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lp lp--blank">
+        <a class="lp__link" href="../photography/#costs">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <span class="lp__plain"><span>Menus</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="lp lp--blank">
+        <a class="lp__link" href="../photography/#costs">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <span class="lp__plain"><span>Teams</span></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="wall wall--xtreme" id="xtreme" tabindex="-1">
+  <div class="wall__in">
+    <div class="wall__head">
+      <h2 class="h2">Xtreme</h2>
+      <p>Out on the water, off the trail and up in the air. <a href="../adventure/">See the adventure side</a></p>
+    </div>
+    <ul class="wall__list">
       <li class="lp">
         <a class="lp__link" href="../images/portfolio-boat-2000.jpg" data-w="2000" data-h="1333" data-small="../images/portfolio-boat-1200.jpg" data-label="#F2B632">
           <span class="lp__art">
             <span class="lp__disc" aria-hidden="true"></span>
             <img src="../images/portfolio-boat-sleeve.jpg" width="640" height="640" alt="A rider leans back on a wakeboard, holding a yellow tow rope across green water" loading="lazy" decoding="async">
           </span>
-          <span class="lp__tag">Behind the boat</span>
-        </a>
-      </li>
-      <li class="lp">
-        <a class="lp__link" href="../images/portfolio-pit-2000.jpg" data-w="2000" data-h="1500" data-small="../images/portfolio-pit-1200.jpg" data-label="#EE3B24">
-          <span class="lp__art">
-            <span class="lp__disc" aria-hidden="true"></span>
-            <img src="../images/portfolio-pit-sleeve.jpg" width="640" height="640" alt="A Formula 1 car in the pit lane with its crew kneeling at each wheel" loading="lazy" decoding="async">
-          </span>
-          <span class="lp__tag">Pit crew</span>
-        </a>
-      </li>
-      <li class="lp">
-        <a class="lp__link" href="../images/portfolio-light-2000.jpg" data-w="2000" data-h="1036" data-small="../images/portfolio-light-1200.jpg" data-label="#E8793A">
-          <span class="lp__art">
-            <span class="lp__disc" aria-hidden="true"></span>
-            <img src="../images/portfolio-light-sleeve.jpg" width="640" height="640" alt="Friends in camp chairs watching the sun go down over desert hills" loading="lazy" decoding="async">
-          </span>
-          <span class="lp__tag">Last light</span>
-        </a>
-      </li>
-      <li class="lp">
-        <a class="lp__link" href="../images/portfolio-rhino-2000.jpg" data-w="2000" data-h="1333" data-small="../images/portfolio-rhino-1200.jpg" data-label="#C9B48A">
-          <span class="lp__art">
-            <span class="lp__disc" aria-hidden="true"></span>
-            <img src="../images/portfolio-rhino-sleeve.jpg" width="640" height="640" alt="A rhino facing the camera in long dry grass" loading="lazy" decoding="async">
-          </span>
-          <span class="lp__tag">Rhino</span>
         </a>
       </li>
       <li class="lp">
@@ -114,16 +139,6 @@
             <span class="lp__disc" aria-hidden="true"></span>
             <img src="../images/portfolio-sled-sleeve.jpg" width="640" height="640" alt="A barefoot rider shouting as he slides down a white slope on a red sled" loading="lazy" decoding="async">
           </span>
-          <span class="lp__tag">Red sled</span>
-        </a>
-      </li>
-      <li class="lp">
-        <a class="lp__link" href="../images/portfolio-catch-2000.jpg" data-w="2000" data-h="2000" data-small="../images/portfolio-catch-1200.jpg" data-label="#6FB1D6">
-          <span class="lp__art">
-            <span class="lp__disc" aria-hidden="true"></span>
-            <img src="../images/portfolio-catch-sleeve.jpg" width="640" height="640" alt="A billfish on the deck of a boat, bill toward the camera" loading="lazy" decoding="async">
-          </span>
-          <span class="lp__tag">The catch</span>
         </a>
       </li>
       <li class="lp">
@@ -132,7 +147,6 @@
             <span class="lp__disc" aria-hidden="true"></span>
             <img src="../images/portfolio-city-sleeve.jpg" width="640" height="640" alt="Two paragliders strapped together high above a coastal city" loading="lazy" decoding="async">
           </span>
-          <span class="lp__tag">Over the city</span>
         </a>
       </li>
       <li class="lp">
@@ -141,7 +155,60 @@
             <span class="lp__disc" aria-hidden="true"></span>
             <img src="../images/portfolio-trail-sleeve.jpg" width="640" height="640" alt="Two hikers picking their way down a steep, overgrown hillside" loading="lazy" decoding="async">
           </span>
-          <span class="lp__tag">Off the trail</span>
+        </a>
+      </li>
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-rhino-2000.jpg" data-w="2000" data-h="1333" data-small="../images/portfolio-rhino-1200.jpg" data-label="#C9B48A">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-rhino-sleeve.jpg" width="640" height="640" alt="A rhino facing the camera in long dry grass" loading="lazy" decoding="async">
+          </span>
+        </a>
+      </li>
+    </ul>
+    <h3 class="h3" id="cars">Cars</h3>
+    <ul class="wall__list">
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-pit-2000.jpg" data-w="2000" data-h="1500" data-small="../images/portfolio-pit-1200.jpg" data-label="#EE3B24">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-pit-sleeve.jpg" width="640" height="640" alt="A Formula 1 car in the pit lane with its crew kneeling at each wheel" loading="lazy" decoding="async">
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="wall" id="personal" tabindex="-1">
+  <div class="wall__in">
+    <div class="wall__head">
+      <h2 class="h2">Personal</h2>
+      <p>What Josh shoots off the clock. More of it on <a href="https://www.instagram.com/jkriel_/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+    </div>
+    <ul class="wall__list">
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-moon-2000.jpg" data-w="1333" data-h="2000" data-small="../images/portfolio-moon-1200.jpg" data-label="#E9E4D4">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-moon-sleeve.jpg" width="640" height="640" alt="A young man in a work jacket, turned away toward a full moon in a black sky" loading="lazy" decoding="async">
+          </span>
+        </a>
+      </li>
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-headlights-2000.jpg" data-w="1333" data-h="2000" data-small="../images/portfolio-headlights-1200.jpg" data-label="#8FC7D8">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-headlights-sleeve.jpg" width="640" height="640" alt="A man crouched in the headlights of a car at night, holding a pistol" loading="lazy" decoding="async">
+          </span>
+        </a>
+      </li>
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-light-2000.jpg" data-w="2000" data-h="1036" data-small="../images/portfolio-light-1200.jpg" data-label="#E8793A">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-light-sleeve.jpg" width="640" height="640" alt="Friends in camp chairs watching the sun go down over desert hills" loading="lazy" decoding="async">
+          </span>
         </a>
       </li>
       <li class="lp">
@@ -150,7 +217,14 @@
             <span class="lp__disc" aria-hidden="true"></span>
             <img src="../images/portfolio-joy-sleeve.jpg" width="640" height="640" alt="A fisherman seen from behind, looking out to sea, a Bible verse on his shirt" loading="lazy" decoding="async">
           </span>
-          <span class="lp__tag">Pure joy</span>
+        </a>
+      </li>
+      <li class="lp">
+        <a class="lp__link" href="../images/portfolio-catch-2000.jpg" data-w="2000" data-h="2000" data-small="../images/portfolio-catch-1200.jpg" data-label="#6FB1D6">
+          <span class="lp__art">
+            <span class="lp__disc" aria-hidden="true"></span>
+            <img src="../images/portfolio-catch-sleeve.jpg" width="640" height="640" alt="A billfish on the deck of a boat, bill toward the camera" loading="lazy" decoding="async">
+          </span>
         </a>
       </li>
     </ul>
@@ -178,13 +252,12 @@
   </div>
 </footer>
 
-<dialog class="deck" id="deck" aria-labelledby="deck-title">
+<dialog class="deck" id="deck" aria-label="Photograph">
   <div class="deck__pull" id="pull">
     <div class="deck__disc" aria-hidden="true"><div class="vinyl"></div></div>
     <img class="deck__img" id="deck-img" src="data:," alt="">
   </div>
   <div class="deck__bar">
-    <h2 class="deck__title" id="deck-title" aria-live="polite"></h2>
     <button type="button" id="prev">Previous</button>
     <button type="button" id="next">Next</button>
     <button type="button" id="shut">Put it back</button>

@@ -233,11 +233,11 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../v2.css">
 <link rel="stylesheet" href="../pg.css">
-
+{extra_css}
 <!-- Reveal animations only exist if JS does; without it everything is simply visible. -->
 <script>{inline_js}</script>
 </head>
-<body>
+<body{body_class}>
 
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -259,23 +259,7 @@ TEMPLATE = """<!DOCTYPE html>
   </div>
 </nav>
 
-<header class="kv-svc-hero" id="top" data-key="{key}">
-  <p class="opening__mark"><a href="../">Kriel Ventures</a></p>
-  <div class="kv-svc-hero__grid">
-    <div>
-      <h1 class="kv-svc-hero__title"><span class="rise"><span>{title}</span></span></h1>
-      <p class="kv-svc-hero__pitch">{pitch}</p>
-      <div class="kv-actions">
-        <a class="kv-btn kv-btn--primary" href="#costs">{cta}</a>
-        <a class="kv-btn kv-btn--ghost" href="mailto:josh@kriel.us">Email Josh</a>
-      </div>
-    </div>
-    <div class="kv-frame kv-frame--{frame}">
-{frame_inner}
-</div>
-  </div>
-</header>
-
+{hero}
 <main id="content">
 
 <section class="kv-section kv-section--bone">
@@ -375,9 +359,61 @@ TEMPLATE = """<!DOCTYPE html>
 <script src="../pg-intake.js"></script>
 <script src="../{pg_config}"></script>
 <script src="../pg.js"></script>
-</body>
+{extra_js}</body>
 </html>
 """
+
+HERO = """<header class="kv-svc-hero" id="top" data-key="{key}">
+  <p class="opening__mark"><a href="../">Kriel Ventures</a></p>
+  <div class="kv-svc-hero__grid">
+    <div>
+      <h1 class="kv-svc-hero__title"><span class="rise"><span>{title}</span></span></h1>
+      <p class="kv-svc-hero__pitch">{pitch}</p>
+      <div class="kv-actions">
+        <a class="kv-btn kv-btn--primary" href="#costs">{cta}</a>
+        <a class="kv-btn kv-btn--ghost" href="mailto:josh@kriel.us">Email Josh</a>
+      </div>
+    </div>
+    <div class="kv-frame kv-frame--{frame}">
+{frame_inner}
+</div>
+  </div>
+</header>
+"""
+
+# Photography is a darkroom: prints on a line under the safelight, over the
+# four trays. darkroom.css restyles the rest of the page; darkroom.js works the
+# light switch. The prints are decoration here (the portfolio has the real
+# gallery), so they carry no alt text.
+DARKROOM_PRINTS = ["pit", "moon", "rhino", "light", "city"]
+
+DARKROOM_HERO = """<header class="dr-hero kv-svc-hero" id="top" data-key="{key}">
+  <div class="dr-room">
+    <img class="dr-room__bg" src="../images/darkroom-1200.jpg"
+         srcset="../images/darkroom-1200.jpg 1200w, ../images/darkroom-2400.jpg 2400w"
+         sizes="max(100vw, 760px)" alt="" fetchpriority="high" decoding="async">
+    <img class="dr-room__bg dr-room__bg--lit" data-src="../images/darkroom-lit-2000.jpg" alt="" hidden>
+    <ul class="dr-line" aria-hidden="true">
+{prints}
+    </ul>
+    <button class="dr-switch" id="lights" type="button" hidden>Turn on the lights</button>
+  </div>
+  <p class="opening__mark"><a href="../">Kriel Ventures</a></p>
+  <div class="dr-hero__text">
+    <h1 class="kv-svc-hero__title"><span class="rise"><span>{title}</span></span></h1>
+    <div>
+      <p class="kv-svc-hero__pitch">{pitch}</p>
+      <div class="kv-actions">
+        <a class="kv-btn kv-btn--primary" href="#costs">{cta}</a>
+        <a class="kv-btn kv-btn--ghost" href="../portfolio/">See the photographs</a>
+      </div>
+    </div>
+  </div>
+</header>
+""".replace("{prints}", "\n".join(
+    '      <li><span><img src="../images/portfolio-%s-sleeve.jpg" width="640" height="640" alt=""></span></li>' % p
+    for p in DARKROOM_PRINTS
+))
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -426,15 +462,21 @@ for slug, key, title, pg_config, frame in SERVICES:
 
     cta, est_title, est_lede = PRICE_CTA[slug]
 
+    dark = slug == "photography"
+    hero = (DARKROOM_HERO if dark else HERO).format(
+        key=key, title=title, pitch=PITCH[slug], cta=cta, frame=frame,
+        frame_inner=FRAMES[frame].format(img=img_tag),
+    )
+
     html = TEMPLATE.format(
+        hero=hero,
+        extra_css='<link rel="stylesheet" href="../darkroom.css">\n' if dark else "",
+        extra_js='<script src="../darkroom.js"></script>\n' if dark else "",
+        body_class=' class="darkroom"' if dark else "",
         title=title,
         meta=META[slug],
         image=img,
         key=key,
-        pitch=PITCH[slug],
-        cta=cta,
-        frame=frame,
-        frame_inner=FRAMES[frame].format(img=img_tag),
         what_items=what_items,
         how_title=HOW_TITLE[slug],
         how_items=how_items,

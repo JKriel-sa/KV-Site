@@ -22,11 +22,12 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../v2.css">
 <link rel="stylesheet" href="../pg.css">
+<link rel="stylesheet" href="../darkroom.css">
 
 <!-- Reveal animations only exist if JS does; without it everything is simply visible. -->
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="darkroom">
 
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -51,21 +52,31 @@
   </div>
 </nav>
 
-<header class="kv-svc-hero" id="top" data-key="photography">
+<header class="dr-hero kv-svc-hero" id="top" data-key="photography">
+  <div class="dr-room">
+    <img class="dr-room__bg" src="../images/darkroom-1200.jpg"
+         srcset="../images/darkroom-1200.jpg 1200w, ../images/darkroom-2400.jpg 2400w"
+         sizes="max(100vw, 760px)" alt="" fetchpriority="high" decoding="async">
+    <img class="dr-room__bg dr-room__bg--lit" data-src="../images/darkroom-lit-2000.jpg" alt="" hidden>
+    <ul class="dr-line" aria-hidden="true">
+      <li><span><img src="../images/portfolio-pit-sleeve.jpg" width="640" height="640" alt=""></span></li>
+      <li><span><img src="../images/portfolio-moon-sleeve.jpg" width="640" height="640" alt=""></span></li>
+      <li><span><img src="../images/portfolio-rhino-sleeve.jpg" width="640" height="640" alt=""></span></li>
+      <li><span><img src="../images/portfolio-light-sleeve.jpg" width="640" height="640" alt=""></span></li>
+      <li><span><img src="../images/portfolio-city-sleeve.jpg" width="640" height="640" alt=""></span></li>
+    </ul>
+    <button class="dr-switch" id="lights" type="button" hidden>Turn on the lights</button>
+  </div>
   <p class="opening__mark"><a href="../">Kriel Ventures</a></p>
-  <div class="kv-svc-hero__grid">
+  <div class="dr-hero__text">
+    <h1 class="kv-svc-hero__title"><span class="rise"><span>Photography</span></span></h1>
     <div>
-      <h1 class="kv-svc-hero__title"><span class="rise"><span>Photography</span></span></h1>
       <p class="kv-svc-hero__pitch">Pictures that do a job: headshots that get the meeting, products that sell themselves, events people remember.</p>
       <div class="kv-actions">
         <a class="kv-btn kv-btn--primary" href="#costs">Price a shoot</a>
-        <a class="kv-btn kv-btn--ghost" href="mailto:josh@kriel.us">Email Josh</a>
+        <a class="kv-btn kv-btn--ghost" href="../portfolio/">See the photographs</a>
       </div>
     </div>
-    <div class="kv-frame kv-frame--photo">
-  <div class="kv-frame__pic"><img src="../images/photography-1200.jpg" srcset="../images/photography-1200.jpg 1200w, ../images/photography-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" alt="" loading="lazy" decoding="async"></div>
-  <div class="kv-frame__bar"><span>RAW</span><span>f/2.8&nbsp;&nbsp;1/250&nbsp;&nbsp;ISO 200</span><span>35mm</span></div>
-</div>
   </div>
 </header>
 
@@ -189,5 +200,6 @@
 <script src="../pg-intake.js"></script>
 <script src="../pg-photography.js"></script>
 <script src="../pg.js"></script>
+<script src="../darkroom.js"></script>
 </body>
 </html>
